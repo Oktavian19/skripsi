@@ -1,0 +1,47 @@
+# ==============================================================================
+# GITIGNORE REPOSITORI SKRIPSI
+# ==============================================================================
+
+# Microsoft Office / Word Lock & Temporary Files
+~$*.docx
+~$*.dotx
+~$*.doc
+*.tmp
+
+# Output Kompilasi Dokumen Word (Kecuali .gitkeep)
+docx_dist/output/*.docx
+!docx_dist/output/.gitkeep
+
+# Python Virtual Environments & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+*.env
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# Dataset Berukuran Besar (Kecuali .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# File Sistem Operasi
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
