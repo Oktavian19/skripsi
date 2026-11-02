@@ -1,6 +1,8 @@
 # Repositori Penelitian & Penulisan Skripsi
 
-Repositori ini dirancang khusus untuk mendukung alur kerja penelitian dan penulisan skripsi akademik yang terstruktur, berbasis data, dan terotomatisasi. Format draf ditulis menggunakan **Markdown** dan dikompilasi secara otomatis menjadi dokumen **Microsoft Word (`.docx`)** berstandar template kampus menggunakan **Pandoc**.
+> **Judul Skripsi**: *Aplikasi Mobile Berbasis Flutter untuk Penjemputan Sampah Berbasis Lokasi dan Gamifikasi dalam Mendukung Circular Economy Smart Farming (Studi Kasus: Komunitas ASA Sumenep)*
+
+Penelitian ini bertujuan mengembangkan aplikasi mobile berbasis Flutter untuk mendukung layanan penjemputan sampah berbasis lokasi pada komunitas ASA Sumenep sebagai bagian dari ekosistem *circular economy* Smart Farming. Aplikasi menyediakan fitur pengajuan penjemputan, penentuan lokasi pengguna, pemantauan status penjemputan, serta gamifikasi (poin, level, dan penghargaan) untuk meningkatkan partisipasi masyarakat. Poin yang dikumpulkan dapat ditukarkan dengan produk hasil Smart Farming (sayuran, telur, produk pertanian), membentuk siklus ekonomi berkelanjutan.
 
 ---
 
