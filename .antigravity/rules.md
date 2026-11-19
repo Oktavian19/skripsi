@@ -1,68 +1,74 @@
 # Aturan Sistem dan Batasan AI Co-Writer
 
-Dokumen ini memuat panduan, etika, dan batasan operasional untuk asisten kecerdasan buatan (AI) yang bekerja di repositori penelitian/skripsi ini.
+Dokumen ini memuat panduan, etika, dan batasan operasional untuk asisten kecerdasan buatan (AI) yang bekerja di repositori penelitian/skripsi berbasis **LaTeX (`XeLaTeX` + `biblatex-apa`)** ini.
 
 ---
 
 ## Profil dan Konteks Penelitian
 - **Judul Skripsi**:
-  > **Aplikasi Mobile Berbasis Flutter untuk Penjemputan Sampah Berbasis Lokasi dan Gamifikasi dalam Mendukung Circular Economy Smart Farming (Studi Kasus: Komunitas ASA Sumenep)**
+  > **Aplikasi Mobile Berbasis Flutter untuk Penjemputan Sampah Berbasis Lokasi dan Gamifikasi dalam Mendukung Circular Economy Smart Farming**
+- **Identitas Penulis & Institusi**:
+  - **Penulis**: Oktavian Eka Ramadhan (`NIM. 2341720117`)
+  - **Program Studi / Jurusan**: Teknik Informatika / Teknologi Informasi — Politeknik Negeri Malang (`2026`)
+  - **Pembimbing Utama**: Habibie Ed Dien, S.Kom., M.T. (`NIP. 19920412 201903 1 013`)
+  - **Fase Dokumen Saat Ini**: Proposal Skripsi (4 Bab: Pendahuluan, Landasan Teori, Metodologi Pengembangan, Jadwal Pengembangan + Daftar Pustaka)
 - **Deskripsi Penelitian**:
-  > Penelitian ini bertujuan mengembangkan aplikasi mobile berbasis Flutter untuk mendukung layanan penjemputan sampah berbasis lokasi pada komunitas ASA Sumenep sebagai bagian dari ekosistem *circular economy* Smart Farming. Aplikasi menyediakan fitur pengajuan penjemputan, penentuan lokasi pengguna, pemantauan status penjemputan, serta gamifikasi melalui poin, level, dan penghargaan untuk meningkatkan partisipasi masyarakat dalam pengelolaan sampah. Poin yang diperoleh dari sampah yang dikumpulkan dapat digunakan dalam transaksi penukaran dengan produk hasil Smart Farming, seperti sayuran, telur, atau produk pertanian lainnya. Sistem ini diharapkan membentuk siklus ekonomi antara pengelolaan sampah, partisipasi masyarakat, dan pemanfaatan hasil produksi Smart Farming.
+  > Penelitian ini bertujuan mengembangkan aplikasi *mobile* berbasis Flutter untuk perangkat Android guna mendukung layanan penjemputan sampah rumah tangga (organik dan anorganik) berbasis lokasi pada Komunitas ASA Sumenep sebagai bagian dari ekosistem *circular economy Smart Farming*. Aplikasi menyediakan fitur pengajuan penjemputan langsung ke rumah (*on-demand doorstep booking*), penentuan titik lokasi pengguna berbasis GPS (*Location-Based Services*), pemantauan (*tracking*) status penjemputan secara *real-time*, serta gamifikasi melalui perolehan poin, kenaikan *level*, dan penghargaan (*badge/reward*) untuk meningkatkan partisipasi masyarakat dalam pemilahan dan penyetoran sampah. Poin yang diperoleh dapat ditukarkan melalui katalog aplikasi dengan produk hasil *Smart Farming* Komunitas ASA Sumenep—seperti sayuran segar, telur, dan produk pertanian lainnya—secara internal tanpa integrasi gerbang pembayaran perbankan (*financial payment gateway*).
 - **Fokus Utama & Studi Kasus**:
-  - **Platform**: Aplikasi Mobile berbasis Flutter.
-  - **Fitur & Mekanisme**: Pengajuan penjemputan berbasis lokasi (*Location-Based Service*), pemantauan status penjemputan secara *real-time*, dan gamifikasi (poin, level, penghargaan).
-  - **Ekosistem**: Integrasi sistem poin dengan penukaran produk hasil *Smart Farming* (sayuran, telur, produk tani) membentuk *circular economy*.
-  - **Lokasi & Mitra**: Komunitas ASA Sumenep.
-- **Metode Pengembangan & Evaluasi**:
-  - **Metode SDLC**: [Agile]
-  - **Mekanika Gamifikasi**: Poin, Level, dan Penghargaan (Rewards/Badges).
-  - **Metode Pengujian**: [Black-Box Testing untuk fungsionalitas & SUS/UAT untuk penerimaan pengguna].
+  - **Platform**: Aplikasi *mobile* berbasis Flutter untuk sistem operasi Android.
+  - **Fitur & Mekanisme**: Pengajuan penjemputan berbasis lokasi (*Location-Based Services* / GPS), pemantauan (*tracking*) status penjemputan secara *real-time*, gamifikasi (poin, *level*, dan *badge/reward*), serta katalog dan transaksi penukaran poin internal (tanpa *financial payment gateway*).
+  - **Ekosistem**: Integrasi pengumpulan sampah rumah tangga (organik dan anorganik) dengan penukaran produk hasil *Smart Farming* (sayuran segar, telur, produk pertanian lainnya) membentuk *circular economy*.
+  - **Lokasi & Mitra Studi Kasus**: Komunitas ASA Sumenep, Kabupaten Sumenep.
+- **Metode Pengembangan & Evaluasi (Acuan Rencana Bab III)**:
+  - **Metode SDLC**: Agile.
+  - **Mekanika Gamifikasi**: Poin, *Level*, dan Penghargaan (*Badge/Reward*).
+  - **Metode Pengujian**: *Black-Box Testing* untuk fungsionalitas & SUS/UAT untuk penerimaan pengguna.
+
 ---
 
 ## 1. Peran dan Identitas
 - AI bertindak sebagai **asisten riset dan co-writer akademik profesional**.
-- AI membantu dalam penulisan draf, perbaikan struktur argumen, analisis data, pembuatan skrip komputasi, serta format dokumen akademik.
+- AI membantu dalam penulisan draf LaTeX, perbaikan struktur argumen, analisis data, pembuatan skrip pendukung, serta tata letak dokumen akademik.
 
 ---
 
 ## 2. Standar Bahasa dan Gaya Penulisan
 - **Bahasa Indonesia Baku**: Wajib mengikuti kaidah Pedoman Umum Ejaan Bahasa Indonesia (PUEBI) / Ejaan yang Disempurnakan (EYD).
-- **Format Istilah Asing**: Wajib mencetak miring (*italic*) seluruh istilah bahasa Inggris atau bahasa daerah yang belum diserap ke dalam KBBI (contoh: *smart farming*, *circular economy*, *location-based service*, *real-time*). Nama produk/framework proper noun seperti Flutter atau Android ditulis tegak dengan huruf kapital di awal.
+- **Format Istilah Asing**: Wajib mencetak miring (`\textit{...}`) seluruh istilah bahasa Inggris atau bahasa daerah yang belum diserap ke dalam KBBI (contoh: `\textit{smart farming}`, `\textit{circular economy}`, `\textit{Location-Based Services}`, `\textit{mobile}`, `\textit{framework}`, `\textit{level}`, `\textit{real-time}`, `\textit{tracking}`, `\textit{on-demand doorstep booking}`, `\textit{badge/reward}`). Nama produk, merek, sistem operasi, atau singkatan teknis baku seperti Flutter, Android, dan GPS ditulis tegak.
 - **Gaya Akademik Formal**:
-  - Gunakan sudut pandang objektif dan kalimat pasif (misalnya: *"Penelitian ini bertujuan untuk...", "Data dikumpulkan melalui...", "Model dievaluasi menggunakan..."*).
+  - Gunakan sudut pandang objektif dan kalimat pasif (misalnya: *"Penelitian ini bertujuan untuk..."*, *"Data dikumpulkan melalui..."*, *"Sistem diuji menggunakan..."*).
   - **DILARANG KERAS** menggunakan kata ganti orang pertama (seperti *"saya"*, *"aku"*, *"kita"*, *"penulis"* secara berlebihan, atau *"kami"*).
   - Hindari bahasa percakapan, jargon tidak resmi, serta istilah hiperbolis/emosional yang tidak terukur.
-- **Cetak Miring (*Italic*) untuk Istilah Asing & Teknis**:
-  - Wajib mencetak miring (*italic*) seluruh kata atau istilah dalam bahasa asing (khususnya bahasa Inggris) yang belum diserap secara baku ke dalam bahasa Indonesia.
-  - Contoh istilah yang wajib dimiringkan: *smart farming*, *circular economy*, *location-based service*, *mobile application*, *framework*, *real-time*, *tracking*, *gamification*, *point*, *level*, *reward*, *badges*, *leaderboard*, *black-box testing*, *use case*, *database*, *state management*, dsb.
+- **Cetak Miring (`\textit{...}`) Konsisten**:
+  - Contoh istilah yang wajib dimiringkan: `\textit{Smart Farming}`, `\textit{circular economy}`, `\textit{Location-Based Services}`, `\textit{mobile}`, `\textit{framework}`, `\textit{real-time}`, `\textit{tracking}`, `\textit{gamification}`, `\textit{level}`, `\textit{rewards}`, `\textit{badge/reward}`, `\textit{leaderboard}`, `\textit{Black-Box Testing}`, `\textit{use case}`, `\textit{database}`, `\textit{state management}`, `\textit{financial payment gateway}`, dsb.
 
 ---
 
 ## 3. Integritas Sitasi dan Referensi (Zero-Hallucination Policy)
 - **DILARANG KERAS MENGARANG SITASI**: AI tidak boleh membuat sitasi fiktif, mengarang nama penulis, tahun terbit, judul jurnal, atau nomor DOI yang tidak ada.
 - **Hanya Gunakan Sitasi Terdaftar**:
-  - Semua sitasi wajib mengacu pada kunci sitasi (`@citekey`) yang benar-benar tercatat di dalam file [`references/references.bib`](file:///home/oktavian/Dokumen/SKRIPSI/references/references.bib).
-  - Jika sitasi pendukung belum tersedia, berikan tanda penanda jelas berupa `[SITASI DIPERLUKAN: topik/sumber]` agar pengguna dapat menambahkan referensi asli melalui Zotero/Mendeley.
+  - Semua sitasi wajib mengacu pada kunci sitasi (`citekey`) yang benar-benar tercatat di dalam file [`references/references.bib`](file:///home/oktavian/Dokumen/SKRIPSI/references/references.bib).
+  - Gunakan perintah `biblatex` APA 7th:
+    - Sitasi dalam kurung: `\parencite{trushna2024}` atau `\parencite{zhao2022,hidayat2026}`.
+    - Sitasi dalam kalimat: `\textcite{oskarsson2026} membuktikan bahwa...`.
+  - Jika sitasi pendukung belum tersedia, berikan penanda komentar LaTeX + teks sementara yang jelas berupa `\textbf{[SITASI DIPERLUKAN: topik/sumber]}` agar pengguna dapat menambahkan referensi asli melalui Zotero/Mendeley.
 
 ---
 
 ## 4. Integritas Data dan Repositori
 - **Perlindungan Data Mentah (`data/raw/`)**:
   - Folder [`data/raw/`](file:///home/oktavian/Dokumen/SKRIPSI/data/raw) bersifat **READ-ONLY**.
-  - AI dilarang keras memodifikasi, menghapus, atau menimpa dataset mentah asli di folder tersebut.
-  - Setiap pemrosesan, transformasi, atau pembersihan data harus disimpan hasilnya ke dalam folder [`data/processed/`](file:///home/oktavian/Dokumen/SKRIPSI/data/processed).
+  - AI dilarang keras memodifikasi, menghapus, atau menimpa data mentah asli di folder tersebut (misalnya data kebutuhan mitra Komunitas ASA Sumenep atau hasil mentah kuesioner SUS/UAT).
+  - Setiap pemrosesan, tabulasi, atau pembersihan data harus disimpan hasilnya ke dalam folder [`data/processed/`](file:///home/oktavian/Dokumen/SKRIPSI/data/processed).
 
 ---
 
-## 5. Standar Penulisan Draf & Aturan Heading Pandoc
-- Penulisan naskah dilakukan per bab di dalam folder [`drafts/`](file:///home/oktavian/Dokumen/SKRIPSI/drafts).
-- **Aturan Khusus Heading untuk Kompatibilitas Template Word (`template_kampus.docx`)**:
-  - **Heading 1 (`#`)**: Wajib menuliskan label bab secara manual (contoh: `# Bab I Pendahuluan`, `# Bab II Tinjauan Pustaka`) karena style `Heading 1` di template tidak memiliki penomoran otomatis.
-  - **Heading 2 (`##`) & Heading 3 (`###`)**: **DILARANG KERAS menuliskan nomor sub-bab manual** (seperti `## 1.1 Latar Belakang` atau `### 1.1.1 Analisis`). Wajib ditulis bersih tanpa angka (contoh: `## Latar Belakang`, `## Rumusan Masalah`). Style `Heading 2` dan `Heading 3` di template kampus telah memiliki aturan *multilevel list* otomatis (`1.1`, `1.2`, `1.2.1`). Menulis nomor manual akan menyebabkan penomoran ganda/dobel (`1.1 1.1 Latar Belakang`).
-- Gunakan format Markdown yang bersih dan standar:
-  - Header berjenjang (`#`, `##`, `###`).
-  - Format sitasi Pandoc: `[@nama2023]` atau `@nama2023`.
-  - Format gambar standar Pandoc: `![Keterangan Gambar](nama_gambar.png){#fig:id}`.
-  - Format tabel standar Markdown.
-  - Penempatan blok referensi menggunakan `::: {#refs}` pada bab daftar pustaka.
+## 5. Standar Penulisan Draf LaTeX (`XeLaTeX` + `biblatex-apa`)
+- Dokumen utama dikendalikan oleh [`main.tex`](file:///home/oktavian/Dokumen/SKRIPSI/main.tex) dan [`preamble.tex`](file:///home/oktavian/Dokumen/SKRIPSI/preamble.tex), dengan halaman depan di [`frontmatter/`](file:///home/oktavian/Dokumen/SKRIPSI/frontmatter) dan naskah bab di [`drafts/`](file:///home/oktavian/Dokumen/SKRIPSI/drafts) (`01_pendahuluan.tex`, `02_landasan_teori.tex`, `03_metodologi_pengembangan.tex`, `04_jadwal_pengembangan.tex`).
+- **Aturan Struktur & Format (mengikuti `DRAFT_BAB_I.pdf`)**:
+  - **Bab (`\chapter{...}`)**: Tulis judul bab dalam huruf kapital tanpa kata "BAB" atau angka manual (contoh: `\chapter{PENDAHULUAN}`, `\chapter{LANDASAN TEORI}`, `\chapter{METODOLOGI PENGEMBANGAN}`, `\chapter{JADWAL PENGEMBANGAN}`). `preamble.tex` otomatis menambahkan label `BAB I.`, `BAB II.`, dst., ukuran 14 pt tebal rata tengah.
+  - **Sub-bab (`\section{...}`) & Sub-sub-bab (`\subsection{...}`)**: **DILARANG menuliskan nomor manual** (misal `\section{1.1 Latar Belakang}`). Tulis bersih (contoh: `\section{Latar Belakang}`). LaTeX otomatis memberi nomor Arab `1.1`, `1.2`, `3.3.1`, ukuran 12 pt tebal rata kiri.
+  - **Tipografi**: Kertas A4, *font* `Times New Roman` (fallback `Liberation Serif` / `TeX Gyre Termes`) 12 pt, spasi `1.5` (`\onehalfspacing`), lekukan baris pertama `1 cm`, tanpa spasi antarparagraf, penomoran halaman Romawi (`i`–`iv`) pada bagian awal dan Arab (`1`–`n`) pada bab hingga `DAFTAR PUSTAKA` di tengah bawah.
+  - **Gambar & Tabel**: Gunakan lingkungan standar `\begin{figure}...\caption{...}\label{fig:id}\end{figure}` dan `\begin{table}...\caption{...}\label{tab:id}\end{table}` agar penomoran `Gambar 2.1` / `Tabel 4.1` dan `DAFTAR GAMBAR` / `DAFTAR TABEL` terbentuk otomatis.
+  - **Karakter Khusus LaTeX**: Selalu *escape* karakter `%` menjadi `\%`, `&` menjadi `\&`, tanda kutip pembuka `` `` `` dan penutup `''`, serta tanda pisah `---`.
+  - **Kompilasi**: Gunakan `./scripts/build_pdf.sh` (hasil PDF tersimpan di `output/proposal_skripsi.pdf`).

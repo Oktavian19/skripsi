@@ -1,2 +1,0 @@
-# Bab III Metodologi Penelitian
-

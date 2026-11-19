@@ -1,2 +1,3 @@
-# Direktori dataset hasil pra-pemrosesan / cleaning
-# Simpan dataset hasil transformasi dan rekayasa fitur di sini.
+# Direktori data hasil olahan / rekapitulasi
+# Simpan hasil pembersihan data, tabulasi kebutuhan fitur, matriks perhitungan skor SUS/UAT,
+# atau rekap hasil pengujian Black-Box di sini.

@@ -1,0 +1,73 @@
+% ==============================================================================
+% DOKUMEN UTAMA PROPOSAL SKRIPSI — POLITEKNIK NEGERI MALANG
+% Kompilasi: ./scripts/build_pdf.sh (XeLaTeX + Biber)
+% ==============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\input{preamble}
+
+% --- Metadata Identitas Proposal Skripsi (sesuai DRAFT_BAB_I.pdf) ---
+\newcommand{\JudulSkripsi}{Aplikasi Mobile Berbasis Flutter untuk Penjemputan Sampah Berbasis Lokasi dan Gamifikasi dalam Mendukung Circular Economy Smart Farming}
+\newcommand{\JenisDokumen}{PROPOSAL SKRIPSI}
+\newcommand{\NamaPenulis}{Oktavian Eka Ramadhan}
+\newcommand{\NimPenulis}{NIM. 2341720117}
+\newcommand{\ProgramStudi}{PROGRAM STUDI TEKNIK INFORMATIKA}
+\newcommand{\Jurusan}{JURUSAN TEKNOLOGI INFORMASI}
+\newcommand{\Institusi}{POLITEKNIK NEGERI MALANG}
+\newcommand{\TahunAkademik}{2026}
+
+\newcommand{\TanggalUjian}{... 2026}
+\newcommand{\NamaPembimbing}{Habibie Ed Dien, S.Kom., M.T.}
+\newcommand{\NipPembimbing}{NIP. 19920412 201903 1 013}
+\newcommand{\NamaPembahasSatu}{Dosen Pembahas 1}
+\newcommand{\NipPembahasSatu}{NIP.}
+\newcommand{\NamaPembahasDua}{Dosen Pembahas 2}
+\newcommand{\NipPembahasDua}{NIP.}
+\newcommand{\NamaKajur}{Mungki Astiningrum, S.T., M.Kom.}
+\newcommand{\NipKajur}{NIP. 19771030 200501 2 001}
+\newcommand{\NamaKaprodi}{Dr. Ely Setyo Astuti, S.T., M.T.}
+\newcommand{\NipKaprodi}{NIP. 19760515 200912 2 001}
+
+\begin{document}
+
+% --- Halaman Sampul (tanpa nomor halaman) ---
+\input{frontmatter/cover}
+
+% --- Bagian Awal (penomoran Romawi kecil i, ii, iii, iv di tengah bawah) ---
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\input{frontmatter/pengesahan}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR ISI}
+\tableofcontents
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\listoftables
+
+% --- Isi Utama (penomoran Arab 1, 2, 3, ... di tengah bawah) ---
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{drafts/01_pendahuluan}
+\input{drafts/02_landasan_teori}
+\input{drafts/03_metodologi_pengembangan}
+\input{drafts/04_jadwal_pengembangan}
+
+% --- Daftar Pustaka (penomoran Arab berlanjut, masuk ke Daftar Isi) ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\printbibliography[title={DAFTAR PUSTAKA}]
+
+\end{document}

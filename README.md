@@ -1,8 +1,13 @@
-# Repositori Penelitian & Penulisan Skripsi
+# Repositori Proposal & Penulisan Skripsi (LaTeX / PDF)
 
-> **Judul Skripsi**: *Aplikasi Mobile Berbasis Flutter untuk Penjemputan Sampah Berbasis Lokasi dan Gamifikasi dalam Mendukung Circular Economy Smart Farming (Studi Kasus: Komunitas ASA Sumenep)*
+> **Judul Skripsi**: *Aplikasi Mobile Berbasis Flutter untuk Penjemputan Sampah Berbasis Lokasi dan Gamifikasi dalam Mendukung Circular Economy Smart Farming*
 
-Penelitian ini bertujuan mengembangkan aplikasi mobile berbasis Flutter untuk mendukung layanan penjemputan sampah berbasis lokasi pada komunitas ASA Sumenep sebagai bagian dari ekosistem *circular economy* Smart Farming. Aplikasi menyediakan fitur pengajuan penjemputan, penentuan lokasi pengguna, pemantauan status penjemputan, serta gamifikasi (poin, level, dan penghargaan) untuk meningkatkan partisipasi masyarakat. Poin yang dikumpulkan dapat ditukarkan dengan produk hasil Smart Farming (sayuran, telur, produk pertanian), membentuk siklus ekonomi berkelanjutan.
+- **Penulis**: Oktavian Eka Ramadhan (`NIM. 2341720117`)
+- **Institusi**: Program Studi Teknik Informatika, Jurusan Teknologi Informasi, Politeknik Negeri Malang (`2026`)
+- **Pembimbing Utama**: Habibie Ed Dien, S.Kom., M.T. (`NIP. 19920412 201903 1 013`)
+- **Mitra / Lokasi Studi Kasus**: Komunitas ASA Sumenep, Kabupaten Sumenep
+
+Penelitian ini bertujuan mengembangkan aplikasi *mobile* berbasis Flutter untuk perangkat Android guna mendukung layanan penjemputan sampah rumah tangga (organik dan anorganik) berbasis lokasi pada Komunitas ASA Sumenep sebagai bagian dari ekosistem *circular economy Smart Farming*. Aplikasi menyediakan fitur pengajuan penjemputan langsung ke rumah (*on-demand doorstep booking*), penentuan titik lokasi berbasis GPS (*Location-Based Services*), pemantauan (*tracking*) status penjemputan secara *real-time*, serta gamifikasi (poin, *level*, dan *badge/reward*) untuk meningkatkan partisipasi masyarakat. Poin yang dikumpulkan dapat ditukarkan melalui katalog aplikasi dengan produk hasil *Smart Farming* (sayuran segar, telur, dan produk pertanian lainnya) tanpa integrasi *financial payment gateway*.
 
 ---
 
@@ -11,93 +16,90 @@ Penelitian ini bertujuan mengembangkan aplikasi mobile berbasis Flutter untuk me
 ```text
 .
 ├── .antigravity/
-│   └── rules.md             # Aturan sistem, etika sitasi, dan batasan kerja AI Co-writer
-├── AGENTS.md                # Integrasi konfigurasi aturan workspace untuk asisten AI
-├── data/
-│   ├── raw/                 # Dataset mentah asli (READ-ONLY, tidak boleh diubah langsung)
-│   └── processed/           # Dataset hasil preprocessing, cleaning, dan transformasi
-├── src/                     # Source code eksperimen, pipeline pemrosesan, atau model ML
-├── notebooks/               # Jupyter Notebooks untuk eksplorasi data (EDA) & eksperimen
-├── figures/                 # Gambar grafik resolusi tinggi (.png, .svg) dan diagram alir
-├── drafts/                  # Berkas draf penulisan skripsi per bab format Markdown
-│   ├── 01_pendahuluan.md
-│   ├── 02_tinjauan_pustaka.md
-│   ├── 03_metodologi.md
-│   ├── 04_hasil_dan_pembahasan.md
-│   ├── 05_kesimpulan.md
-│   └── 06_daftar_pustaka.md
+│   └── rules.md                      # Aturan sistem, etika sitasi, dan panduan LaTeX AI Co-writer
+├── AGENTS.md                         # Integrasi konfigurasi aturan workspace untuk asisten AI
+├── main.tex                          # Dokumen utama LaTeX (metadata, susunan sampul, bab, & daftar pustaka)
+├── preamble.tex                      # Konfigurasi layout Polinema (XeLaTeX, A4, font, margin, APA 7th)
+├── frontmatter/
+│   ├── cover.tex                     # Halaman Sampul (margin 4-3-3-3 cm + logo Polinema)
+│   └── pengesahan.tex                # Halaman Pengesahan (halaman Romawi i)
+├── drafts/                           # Berkas draf bab Proposal Skripsi format LaTeX
+│   ├── 01_pendahuluan.tex            # BAB I. PENDAHULUAN
+│   ├── 02_landasan_teori.tex         # BAB II. LANDASAN TEORI
+│   ├── 03_metodologi_pengembangan.tex# BAB III. METODOLOGI PENGEMBANGAN
+│   └── 04_jadwal_pengembangan.tex    # BAB IV. JADWAL PENGEMBANGAN
+├── figures/
+│   └── logo_polinema.png             # Logo resmi Polinema + aset diagram/mockup UI (.png, .pdf)
 ├── references/
-│   ├── references.bib       # Basis data sitasi BibTeX (diekspor dari Zotero/Mendeley)
-│   ├── notes_literatur.md   # Catatan kajian pustaka & matriks perbandingan penelitian
-│   └── apa.csl              # Style sitasi CSL (American Psychological Association 7th ed.)
-├── docx_dist/
-│   ├── Contoh_Proposal.docx # Contoh berkas proposal acuan
-│   ├── Template_Proposal.docx # Template gaya Word resmi
-│   ├── template_kampus.docx # Symlink menuju Template_Proposal.docx untuk Pandoc
-│   └── output/              # Berkas dokumen .docx hasil kompilasi
+│   ├── references.bib                # Basis data sitasi BibTeX untuk biblatex-apa / Biber
+│   ├── notes_literatur.md            # Catatan kajian pustaka & matriks perbandingan penelitian
+│   └── apa.csl                       # Arsip CSL APA 7th
+├── data/
+│   ├── raw/                          # Data mentah lapangan & kuesioner SUS/UAT (READ-ONLY)
+│   └── processed/                    # Data olahan kebutuhan fitur, rekap Black-Box & skor SUS/UAT
+├── src/                              # Skrip pendukung analisis/pengujian atau catatan repo aplikasi Flutter
+├── notebooks/                        # Notebook pengolahan skor SUS/UAT, uji lokasi GPS, atau grafik evaluasi
 ├── scripts/
-│   └── build_docx.sh        # Skrip otomatisasi kompilasi Pandoc Markdown -> .docx
-├── .gitignore               # Aturan pengabaian cache, data besar, dan file temporer
-└── README.md                # Dokumentasi alur kerja dan petunjuk penggunaan repositori
+│   └── build_pdf.sh                  # Skrip kompilasi LaTeX (XeLaTeX + Biber) -> output/*.pdf
+├── output/                           # Berkas PDF hasil kompilasi (proposal_skripsi.pdf)
+├── build/                            # Berkas temporer kompilasi LaTeX (diabaikan oleh git)
+├── docx_dist/                        # Arsip template kampus & draf manual awal (.docx/.pdf)
+├── .gitignore                        # Aturan pengabaian file build LaTeX, PDF output, & data besar
+└── README.md                         # Dokumentasi alur kerja dan petunjuk penggunaan repositori
 ```
 
 ---
 
-## 🚀 Alur Kerja Penulisan (Workflow)
+## 🚀 Alur Kerja Penulisan LaTeX
 
 ```mermaid
 flowchart LR
-    A[Kajian Literatur & Zotero] -->|Ekspor BibTeX| B[(references.bib)]
-    C[Eksperimen Data & Model] -->|Simpan Visualisasi| D[figures/]
-    B --> E[Tulis Draf Markdown di drafts/]
+    A[Kajian Literatur & Zotero] -->|Ekspor BibTeX| B[(references/references.bib)]
+    C[Diagram & Mockup UI] -->|Simpan Gambar| D[figures/]
+    B --> E[Tulis Draf LaTeX di drafts/*.tex]
     D --> E
-    E -->|scripts/build_docx.sh| F[Pandoc + Template Word]
-    F --> G[docx_dist/output/skripsi_lengkap.docx]
+    E -->|scripts/build_pdf.sh| F[XeLaTeX + Biber]
+    F --> G[output/proposal_skripsi.pdf]
 ```
 
-### 1. Menulis Draf Bab
-- Tulis naskah skripsi secara modular di folder [`drafts/`](file:///home/oktavian/Dokumen/SKRIPSI/drafts):
-  - `01_pendahuluan.md`
-  - `02_tinjauan_pustaka.md`
-  - `03_metodologi.md`
-  - `04_hasil_dan_pembahasan.md`
-  - `05_kesimpulan.md`
-  - `06_daftar_pustaka.md`
+### 1. Spesifikasi Format (Mengikuti `DRAFT_BAB_I.pdf`)
+- **Ukuran Kertas**: A4.
+- **Margin**:
+  - Halaman Sampul (`frontmatter/cover.tex`): Kiri `4 cm`, Atas/Kanan/Bawah `3 cm`.
+  - Halaman Pengesahan, Daftar, Bab I–IV, dan Daftar Pustaka: Atas/Bawah `2,54 cm`, Kiri/Kanan `3,17 cm`.
+- **Font & Spasi**: `Times New Roman` 12 pt (dengan *fallback* otomatis ke `Liberation Serif` / `TeX Gyre Termes` pada sistem Linux/Overleaf), spasi `1,5` (`\onehalfspacing`), rata kiri-kanan, lekukan paragraf `1 cm`, tanpa jarak antarparagraf.
+- **Penomoran Halaman**: Romawi kecil (`i`, `ii`, `iii`, `iv`) di tengah bawah untuk bagian awal; angka Arab (`1`, `2`, `3`, ...) di tengah bawah untuk BAB I s.d. Daftar Pustaka.
 
-### 2. Mengelola Referensi & Sitasi
-1. Simpan referensi jurnal/buku di aplikasi manajer referensi seperti **Zotero** atau **Mendeley**.
-2. Ekspor ke format BibTeX dan simpan/perbarui file [`references/references.bib`](file:///home/oktavian/Dokumen/SKRIPSI/references/references.bib).
-3. Kutip dalam naskah Markdown menggunakan citation key:
-   - Sitasi dalam kurung: `[@smith2021]`
-   - Sitasi dalam kalimat: `@smith2021 menyatakan bahwa...`
-   - Multi-sitasi: `[@smith2021; @doe2023]`
-4. Daftar pustaka akan otomatis dibuat pada bab [`drafts/06_daftar_pustaka.md`](file:///home/oktavian/Dokumen/SKRIPSI/drafts/06_daftar_pustaka.md) melalui kontainer `::: {#refs}`.
+### 2. Menulis Draf Bab & Sitasi
+- Tulis bab di `drafts/*.tex` menggunakan `\chapter{JUDUL KAPITAL}`, `\section{Sub-bab}`, `\subsection{Sub-sub-bab}` **tanpa angka manual**.
+- Gunakan `\parencite{citekey}` untuk sitasi dalam kurung, `\textcite{citekey}` untuk sitasi dalam kalimat, dan `\parencite{key1,key2}` untuk multi-sitasi (gaya APA 7th dengan `et al.` dan `&`).
+- Cetak miring istilah asing dengan `\textit{...}`.
 
-### 3. Menyisipkan Gambar & Diagram
-- Simpan file gambar beresolusi tinggi di folder [`figures/`](file:///home/oktavian/Dokumen/SKRIPSI/figures).
-- Dalam Markdown draf, cukup panggil nama gambarnya langsung (karena path telah dipetakan oleh `--resource-path=.:drafts:figures`):
-  ```markdown
-  ![Diagram Arsitektur Sistem](arsitektur_sistem.png){#fig:arsitektur}
-  ```
+### 3. Mengompilasi Dokumen PDF
 
-### 4. Mengompilasi Dokumen Word (.docx)
-Jalankan skrip build di terminal:
+#### A. Instalasi Paket LaTeX di CachyOS / Arch Linux
+Pasang *engine* `XeLaTeX`, `Biber`, paket `biblatex-apa`, bahasa Indonesia, dan `latexmk`:
 ```bash
-./scripts/build_docx.sh
+sudo pacman -S texlive-xetex texlive-latexrecommended texlive-latexextra texlive-bibtexextra texlive-langother texlive-fontsrecommended texlive-binextra biber
 ```
 
-Jika ingin menentukan nama file output khusus:
+#### B. Menjalankan Build Lokal
 ```bash
-./scripts/build_docx.sh proposal_seminar.docx
+./scripts/build_pdf.sh
+```
+Hasil bawaan akan tersimpan di [`output/proposal_skripsi.pdf`](file:///home/oktavian/Dokumen/SKRIPSI/output/proposal_skripsi.pdf). Untuk nama file khusus:
+```bash
+./scripts/build_pdf.sh proposal_seminar.pdf
 ```
 
-File hasil konversi akan berada di [`docx_dist/output/`](file:///home/oktavian/Dokumen/SKRIPSI/docx_dist/output/) dan secara otomatis mewarisi font, spasi, heading, dan margin dari template kampus.
+#### C. Kompilasi di Overleaf
+Unggah seluruh struktur *root* (`main.tex`, `preamble.tex`, `frontmatter/`, `drafts/`, `figures/`, `references/references.bib`) ke Overleaf, lalu ubah **Compiler** pada *Menu* Overleaf menjadi **`XeLaTeX`**.
 
 ---
 
 ## 🤖 Panduan Kolaborasi dengan AI (Antigravity)
 
-Repositori ini telah dilengkapi dengan aturan ketat untuk asisten AI pada [`.antigravity/rules.md`](file:///home/oktavian/Dokumen/SKRIPSI/.antigravity/rules.md) dan [`AGENTS.md`](file:///home/oktavian/Dokumen/SKRIPSI/AGENTS.md):
-- **Gaya Bahasa**: Baku, akademik, kalimat pasif, tanpa kata ganti orang pertama ("saya", "kita", "kami").
-- **Zero Hallucination Sitasi**: AI tidak akan pernah mengarang referensi. Hanya sumber pada `references/references.bib` yang boleh disitasi.
+Repositori ini dilengkapi aturan penulisan akademik pada [`.antigravity/rules.md`](file:///home/oktavian/Dokumen/SKRIPSI/.antigravity/rules.md) dan [`AGENTS.md`](file:///home/oktavian/Dokumen/SKRIPSI/AGENTS.md):
+- **Gaya Bahasa**: Baku, akademik, kalimat pasif, tanpa kata ganti orang pertama ("saya", "kita", "kami"), dengan cetak miring (`\textit{...}`) konsisten untuk istilah asing non-serapan.
+- **Zero Hallucination Sitasi**: AI tidak pernah mengarang referensi. Hanya sumber pada `references/references.bib` yang boleh disitasi.
 - **Keamanan Data Mentah**: File di `data/raw/` bersifat *read-only*.

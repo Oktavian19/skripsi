@@ -1,0 +1,39 @@
+% ==============================================================================
+% HALAMAN SAMPUL (COVER)
+% Margin khusus sampul: Kiri 4 cm, Atas/Kanan/Bawah 3 cm (sesuai DRAFT_BAB_I.pdf)
+% ==============================================================================
+\newgeometry{top=3cm,bottom=3cm,left=4cm,right=3cm}
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
+
+\begin{center}
+  {\fontsize{14pt}{21pt}\selectfont\bfseries\MakeUppercase{\JudulSkripsi}\par}
+
+  \vspace{1.8cm}
+
+  {\fontsize{14pt}{21pt}\selectfont\bfseries\JenisDokumen\par}
+
+  \vspace{1.8cm}
+
+  {\normalsize\bfseries
+    Oleh:\\[0.4cm]
+    \NamaPenulis\hspace{1.2cm}\NimPenulis
+  \par}
+
+  \vfill
+
+  \includegraphics[height=4cm]{figures/logo_polinema.png}
+
+  \vfill
+
+  {\fontsize{14pt}{20pt}\selectfont\bfseries
+    \ProgramStudi\\
+    \Jurusan\\
+    \Institusi\\
+    \TahunAkademik
+  \par}
+\end{center}
+
+\clearpage
+\hypersetup{pageanchor=true}
+\restoregeometry

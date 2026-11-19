@@ -1,2 +1,0 @@
-# Bab II Tinjauan Pustaka
-

@@ -1,16 +1,40 @@
 # ==============================================================================
-# GITIGNORE REPOSITORI SKRIPSI
+# GITIGNORE REPOSITORI SKRIPSI (LaTeX + Penelitian)
 # ==============================================================================
+
+# File Temporer & Build LaTeX
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Output Kompilasi PDF & Word (Kecuali .gitkeep)
+output/*.pdf
+!output/.gitkeep
+docx_dist/output/*.docx
+!docx_dist/output/.gitkeep
 
 # Microsoft Office / Word Lock & Temporary Files
 ~$*.docx
 ~$*.dotx
 ~$*.doc
 *.tmp
-
-# Output Kompilasi Dokumen Word (Kecuali .gitkeep)
-docx_dist/output/*.docx
-!docx_dist/output/.gitkeep
 
 # Python Virtual Environments & Cache
 __pycache__/
