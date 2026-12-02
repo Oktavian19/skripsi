@@ -42,27 +42,40 @@
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR ISI}
-\tableofcontents
+\begingroup
+  \setstretch{1.15}
+  \tableofcontents
+\endgroup
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
-\listoffigures
+\begingroup
+  \setstretch{1.15}
+  \listoffigures
+\endgroup
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR TABEL}
-\listoftables
+\begingroup
+  \setstretch{1.15}
+  \listoftables
+\endgroup
 
 % --- Isi Utama (penomoran Arab 1, 2, 3, ... di tengah bawah) ---
 \clearpage
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
+\draftchapterhlfalse
 \input{drafts/01_pendahuluan}
+
+\draftchapterhltrue
 \input{drafts/02_landasan_teori}
 \input{drafts/03_metodologi_pengembangan}
 \input{drafts/04_jadwal_pengembangan}
+\draftchapterhlfalse
 
 % --- Daftar Pustaka (penomoran Arab berlanjut, masuk ke Daftar Isi) ---
 \clearpage

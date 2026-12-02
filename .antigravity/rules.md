@@ -41,6 +41,8 @@ Dokumen ini memuat panduan, etika, dan batasan operasional untuk asisten kecerda
   - Hindari bahasa percakapan, jargon tidak resmi, serta istilah hiperbolis/emosional yang tidak terukur.
 - **Cetak Miring (`\textit{...}`) Konsisten**:
   - Contoh istilah yang wajib dimiringkan: `\textit{Smart Farming}`, `\textit{circular economy}`, `\textit{Location-Based Services}`, `\textit{mobile}`, `\textit{framework}`, `\textit{real-time}`, `\textit{tracking}`, `\textit{gamification}`, `\textit{level}`, `\textit{rewards}`, `\textit{badge/reward}`, `\textit{leaderboard}`, `\textit{Black-Box Testing}`, `\textit{use case}`, `\textit{database}`, `\textit{state management}`, `\textit{financial payment gateway}`, dsb.
+- **Filter Anti-Slop (`antislop-copywriting`)**:
+  - Setiap pembuatan atau penyuntingan teks wajib mengikuti *skill* [`antislop-copywriting`](file:///home/oktavian/.gemini/config/plugins/antislop/skills/antislop-copywriting/SKILL.md) bersama inti [`antislop`](file:///home/oktavian/.gemini/config/plugins/antislop/skills/antislop/SKILL.md): dilarang menggunakan *em dash* (`—`/`---`, `R-02`), kata sifat promosi kosong (`R-16`), klaim/angka tanpa sumber (`R-17`/`R-36`/`R-38`/`C-5`), frasa *filler* (`Berdasarkan... maka...`, `Agar... maka...`), *synonym cycling*, serta *Rule of Three* yang dipaksakan. Ragam kalimat pasif/objektif bahasa Indonesia pada poin **Gaya Akademik Formal** di atas berlaku sebagai *voice direction* (`R-37`).
 
 ---
 

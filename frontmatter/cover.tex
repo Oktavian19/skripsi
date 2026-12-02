@@ -1,22 +1,22 @@
 % ==============================================================================
 % HALAMAN SAMPUL (COVER)
-% Margin khusus sampul: Kiri 4 cm, Atas/Kanan/Bawah 3 cm (sesuai DRAFT_BAB_I.pdf)
+% Margin Sampul & Pengesahan: Kiri 4 cm, Atas/Kanan/Bawah 3 cm (DRAFT_BAB_I.pdf)
 % ==============================================================================
-\newgeometry{top=3cm,bottom=3cm,left=4cm,right=3cm}
+\newgeometry{top=3cm,bottom=3cm,left=4cm,right=3cm,footskip=22pt}
 \hypersetup{pageanchor=false}
 \thispagestyle{empty}
 
 \begin{center}
-  {\fontsize{14pt}{21pt}\selectfont\bfseries\MakeUppercase{\JudulSkripsi}\par}
+  {\setstretch{1.0}\fontsize{14pt}{24pt}\selectfont\bfseries\MakeUppercase{\JudulSkripsi}\par}
 
-  \vspace{1.8cm}
+  \vspace{1.6cm}
 
-  {\fontsize{14pt}{21pt}\selectfont\bfseries\JenisDokumen\par}
+  {\setstretch{1.0}\fontsize{14pt}{24pt}\selectfont\bfseries\JenisDokumen\par}
 
-  \vspace{1.8cm}
+  \vspace{1.6cm}
 
   {\normalsize\bfseries
-    Oleh:\\[0.4cm]
+    Oleh:\\[0.05cm]
     \NamaPenulis\hspace{1.2cm}\NimPenulis
   \par}
 
@@ -26,14 +26,15 @@
 
   \vfill
 
-  {\fontsize{14pt}{20pt}\selectfont\bfseries
+  {\setstretch{1.0}\fontsize{14pt}{24pt}\selectfont\bfseries
     \ProgramStudi\\
     \Jurusan\\
     \Institusi\\
     \TahunAkademik
   \par}
+
+  \vspace{0.9cm}
 \end{center}
 
 \clearpage
 \hypersetup{pageanchor=true}
-\restoregeometry

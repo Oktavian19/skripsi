@@ -1,40 +1,41 @@
 % ==============================================================================
 % HALAMAN PENGESAHAN
+% Tetap berada dalam margin 4-3-3-3 cm seperti DRAFT_BAB_I.pdf, lalu \restoregeometry
 % Penomoran halaman Romawi kecil dimulai dari halaman ini (i) di tengah bawah.
 % ==============================================================================
 \thispagestyle{plain}
 
 \begin{center}
-  {\fontsize{14pt}{20pt}\selectfont\bfseries
-    HALAMAN PENGESAHAN\\[0.35cm]
+  {\setstretch{1.0}\fontsize{14pt}{24pt}\selectfont\bfseries
+    HALAMAN PENGESAHAN\\
     \MakeUppercase{\JudulSkripsi}
   \par}
 
-  \vspace{0.9cm}
+  \vspace{1.1cm}
 
   {\normalsize\bfseries
-    Disusun oleh:\\[0.35cm]
+    Disusun oleh:\\[0.05cm]
     \NamaPenulis\hspace{1.2cm}\NimPenulis
   \par}
 
-  \vspace{0.6cm}
+  \vspace{0.65cm}
 
   {\normalsize\bfseries
-    Proposal Skripsi ini telah diuji pada tanggal \TanggalUjian\\[0.15cm]
+    Proposal Skripsi ini telah diuji pada \draftmark{tanggal \TanggalUjian}\\
     Disetujui oleh:
   \par}
 \end{center}
 
-\vspace{0.4cm}
+\vspace{0.5cm}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}l l c X l@{}}
-  1. & Pembimbing Utama & : & \underline{\NamaPembimbing} & \\
-     &                  &   & \NipPembimbing          & \makebox[3.2cm]{\dotfill} \\[0.6cm]
-  2. & Pembahas I       & : & \NamaPembahasSatu       & \\
-     &                  &   & \NipPembahasSatu        & \makebox[3.2cm]{\dotfill} \\[0.6cm]
-  3. & Pembahas II      & : & \NamaPembahasDua        & \\
-     &                  &   & \NipPembahasDua         & \makebox[3.2cm]{\dotfill} \\
+  1. & Pembimbing & : & \underline{\NamaPembimbing} & \\
+     & Utama      &   & \NipPembimbing              & \makebox[3.2cm]{\dotfill} \\[0.6cm]
+  \draftmark{2.} & \draftmark{Pembahas I} & \draftmark{:} & \draftmark{\NamaPembahasSatu} & \\
+     &            &   & \draftmark{\NipPembahasSatu} & \makebox[3.2cm]{\dotfill} \\[0.6cm]
+  \draftmark{3.} & \draftmark{Pembahas II} & \draftmark{:} & \draftmark{\NamaPembahasDua} & \\
+     &            &   & \draftmark{\NipPembahasDua}  & \makebox[3.2cm]{\dotfill} \\
 \end{tabularx}
 
 \vfill
@@ -43,7 +44,7 @@
   Mengetahui,
 \end{center}
 
-\vspace{0.2cm}
+\vspace{0.05cm}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
@@ -53,4 +54,7 @@
   \NipKajur & \NipKaprodi
 \end{tabularx}
 
+\vspace{0.4cm}
+
 \clearpage
+\restoregeometry

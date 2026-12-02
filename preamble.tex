@@ -1,6 +1,6 @@
 % ==============================================================================
 % PREAMBLE PROPOSAL SKRIPSI — POLITEKNIK NEGERI MALANG (XeLaTeX + biblatex-apa)
-% Disesuaikan dengan format & tata tulis DRAFT_BAB_I.pdf dan template_kampus.docx
+% Disesuaikan secara visual dengan DRAFT_BAB_I.pdf dan template_kampus.docx
 % ==============================================================================
 
 % --- Tata Letak Halaman (Margin Isi & Daftar: 2,54 cm atas/bawah, 3,17 cm kiri/kanan) ---
@@ -9,7 +9,8 @@
   top=2.54cm,
   bottom=2.54cm,
   left=3.17cm,
-  right=3.17cm
+  right=3.17cm,
+  footskip=22pt
 ]{geometry}
 
 % --- Bahasa, Tipografi & Font (XeLaTeX) ---
@@ -28,9 +29,19 @@
   }
 }
 
-% --- Pengaturan Spasi & Paragraf (1,5 spasi, lekukan 1 cm, tanpa jarak antarparagraf) ---
+% --- Pengaturan Spasi, Paragraf & Pemenggalan Kata ---
+\usepackage{microtype}
+\usepackage{ragged2e}
+
+% Matikan pemenggalan kata otomatis (menyerupai Word / DRAFT_BAB_I.pdf)
+\hyphenpenalty=10000
+\exhyphenpenalty=200
+\tolerance=2500
+\emergencystretch=3em
+
+% Spasi 1,5 Word/LibreOffice pada Times New Roman 12 pt (~20,67 pt antar-baris)
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.425}
 
 \usepackage{indentfirst}
 \setlength{\parindent}{1cm}
@@ -46,10 +57,55 @@
   \renewcommand{\footrulewidth}{0pt}
 }
 
+% --- Sorotan Kuning Draf/Templat (ubah \draftreviewtrue -> \draftreviewfalse saat final) ---
+\usepackage{xcolor}
+\usepackage[breakable,skins]{tcolorbox}
+\newif\ifdraftreview
+\draftreviewtrue
+\definecolor{draftyellow}{RGB}{255,248,166}
+
+\newcommand{\draftmark}[1]{%
+  \ifdraftreview
+    \begingroup\setlength{\fboxsep}{1.5pt}\colorbox{draftyellow}{#1}\endgroup
+  \else
+    #1%
+  \fi
+}
+
+\newenvironment{draftnote}{%
+  \ifdraftreview
+    \begin{tcolorbox}[
+      enhanced,
+      breakable,
+      boxrule=0pt,
+      frame hidden,
+      sharp corners,
+      colback=draftyellow,
+      left=2pt,
+      right=2pt,
+      top=1pt,
+      bottom=1pt,
+      boxsep=0pt,
+      grow to left by=2pt,
+      grow to right by=2pt,
+      before skip=8.5pt,
+      after skip=8.5pt,
+      before upper={\setlength{\parindent}{1cm}\setstretch{1.425}\indent}
+    ]%
+  \fi
+}{%
+  \ifdraftreview
+    \end{tcolorbox}%
+  \fi
+}
+
+\newif\ifdraftchapterhl
+\draftchapterhlfalse
+
 % --- Label Bahasa Indonesia untuk Elemen Otomatis ---
 \addto\captionsindonesian{%
   \renewcommand{\contentsname}{DAFTAR ISI}%
-  \renewcommand{\listfigurename}{DAFTAR GAMBAR}%
+  \renewcommand{\listfigurename}{\draftmark{DAFTAR GAMBAR}}%
   \renewcommand{\listtablename}{DAFTAR TABEL}%
   \renewcommand{\figurename}{Gambar}%
   \renewcommand{\tablename}{Tabel}%
@@ -64,48 +120,61 @@
 \renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
 \renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
 
-% --- Format Judul Bab & Sub-bab (BAB I. PENDAHULUAN = 14 pt bold center; Sub-bab = 12 pt bold) ---
-\usepackage{titlesec}
+% --- Format Judul Bab & Sub-bab (menyamakan posisi atas & jarak rapat DRAFT_BAB_I.pdf) ---
+\usepackage[explicit]{titlesec}
+
+\newcommand{\formatnumberedchapter}[1]{%
+  \ifdraftreview
+    \ifdraftchapterhl
+      \begingroup\setlength{\fboxsep}{2pt}\colorbox{draftyellow}{BAB \thechapter.\ #1}\endgroup
+    \else
+      BAB \thechapter.\ #1%
+    \fi
+  \else
+    BAB \thechapter.\ #1%
+  \fi
+}
 
 \titleformat{\chapter}[block]
   {\centering\fontsize{14pt}{18pt}\selectfont\bfseries}
-  {BAB \thechapter.\ }
-  {0pt}
   {}
+  {0pt}
+  {\formatnumberedchapter{#1}}
 
 \titleformat{name=\chapter,numberless}[block]
   {\centering\fontsize{14pt}{18pt}\selectfont\bfseries}
   {}
   {0pt}
-  {}
+  {#1}
 
-\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titlespacing*{\chapter}{0pt}{-20pt}{24pt}
 
 \titleformat{\section}
   {\normalfont\normalsize\bfseries}
   {\thesection}
   {0.6em}
-  {}
-\titlespacing*{\section}{0pt}{12pt}{6pt}
+  {#1}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
 
 \titleformat{\subsection}
   {\normalfont\normalsize\bfseries}
   {\thesubsection}
   {0.6em}
-  {}
-\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+  {#1}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
 
-% --- Daftar Isi, Daftar Gambar & Daftar Tabel ---
+% --- Daftar Isi, Daftar Gambar & Daftar Tabel (gaya tegak rapat seperti DRAFT_BAB_I.pdf) ---
 \usepackage[titles]{tocloft}
 
+\setlength{\cftbeforechapskip}{0pt}
 \renewcommand{\cftchapdotsep}{\cftdotsep}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftchapdotsep}}
-\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchapfont}{\normalfont}
 \renewcommand{\cftchappagefont}{\normalfont}
 \renewcommand{\cftchappresnum}{BAB\ }
 \renewcommand{\cftchapaftersnum}{.}
 \newlength{\babnumwidth}
-\settowidth{\babnumwidth}{\bfseries BAB VIII.\ }
+\settowidth{\babnumwidth}{BAB VIII.\ }
 \setlength{\cftchapnumwidth}{\babnumwidth}
 
 \renewcommand{\cftfigpresnum}{Gambar\ }
@@ -118,14 +187,28 @@
 \settowidth{\tabnumwidth}{\cfttabfont Tabel 9.99\ }
 \setlength{\cfttabnumwidth}{\tabnumwidth}
 
-% --- Daftar Bernomor & Bertingkat ---
+% --- Daftar Bernomor & Bertingkat (menjorok sejajar paragraf seperti DRAFT_BAB_I.pdf) ---
 \usepackage{enumitem}
-\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=*,align=left}
+\setlist[enumerate,1]{
+  topsep=0pt,
+  partopsep=0pt,
+  itemsep=0pt,
+  parsep=0pt,
+  leftmargin=1.55cm,
+  labelsep=0.35cm,
+  align=left
+}
+\setlist[enumerate,2]{
+  topsep=0pt,
+  partopsep=0pt,
+  itemsep=0pt,
+  parsep=0pt,
+  leftmargin=0.65cm,
+  labelsep=0.25cm,
+  align=left
+}
 
-% --- Grafis, Tabel & URL ---
-\usepackage{graphicx}
-\graphicspath{{figures/}{./}}
-
+% --- Tabel & Caption ---
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -138,7 +221,7 @@
 
 \usepackage{xurl}
 
-% --- Bibliografi APA 7th (biblatex + biber, mempertahankan et al. & &) ---
+% --- Bibliografi APA 7th (biblatex + biber, rata kiri seperti DRAFT_BAB_I.pdf hal. 10) ---
 \usepackage[
   backend=biber,
   style=apa,
@@ -149,8 +232,9 @@
 ]{biblatex}
 \DeclareLanguageMapping{indonesian}{american-apa}
 \addbibresource{references/references.bib}
-\setlength{\bibhang}{1.27cm}
+\setlength{\bibhang}{1cm}
 \setlength{\bibitemsep}{0pt}
+\appto{\bibsetup}{\raggedright}
 
 % --- Hyperlink & PDF Bookmark (selalu dimuat paling akhir) ---
 \usepackage[hidelinks,bookmarks=true,unicode=true]{hyperref}
