@@ -55,6 +55,9 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
+# Catatan Pribadi Lokal (tidak di-push ke remote)
+notes/catatan_pribadi.md
+
 # File Sistem Operasi
 .DS_Store
 .DS_Store?
