@@ -31,7 +31,8 @@ Penelitian ini bertujuan mengembangkan aplikasi *mobile* berbasis Flutter untuk 
 ├── figures/
 │   └── logo_polinema.png             # Logo resmi Polinema + aset diagram/mockup UI (.png, .pdf)
 ├── notes/
-│   └── pertanyaan_wawancara_mitra.md # Bank pertanyaan wawancara mitra ASA Sumenep (catatan_pribadi.md diabaikan Git)
+│   ├── pertanyaan_wawancara_mitra.md # Bank pertanyaan wawancara mitra ASA Sumenep (catatan_pribadi.md diabaikan Git)
+│   └── plan_bab2_consensus.md        # Rencana prompt bertahap Consensus AI untuk penyusunan Bab II
 ├── references/
 │   ├── references.bib                # Basis data sitasi BibTeX untuk biblatex-apa / Biber
 │   ├── notes_literatur.md            # Catatan kajian pustaka & matriks perbandingan penelitian

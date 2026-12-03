@@ -29,6 +29,9 @@
 \newcommand{\NipKaprodi}{NIP. 19760515 200912 2 001}
 
 \begin{document}
+\ifverifynotes
+  \IfFileExists{notes/verify_blocks.tex}{\input{notes/verify_blocks.tex}}{}
+\fi
 
 % --- Halaman Sampul (tanpa nomor halaman) ---
 \input{frontmatter/cover}

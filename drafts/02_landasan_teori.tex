@@ -1,21 +1,127 @@
 \chapter{LANDASAN TEORI}
 
-% Kerangka sub-bab selaras dengan Bab I (sub-bab otomatis bernomor 2.1, 2.2, dst.).
+\section{Pengelolaan Sampah Rumah Tangga, \textit{Doorstep Pickup}, dan \textit{Circular Economy}}
 
-\section{Pengelolaan Sampah Rumah Tangga dan \textit{Circular Economy}}
-% Konsep pemilahan sampah rumah tangga (organik & anorganik), pendekatan circular economy, serta integrasinya pada tingkat komunitas.
+\subsection{Pemilahan Sampah Rumah Tangga dan Hambatannya}
+
+Pengelolaan sampah rumah tangga berawal dari pemisahan material langsung pada tingkat sumber (\textit{household source separation}) ke dalam fraksi organik dan anorganik agar dapat dimanfaatkan kembali \parencite{trushna2024}. Ketika limbah organik, anorganik, dan residu berbahaya masih tercampur di rumah tangga, kualitas bahan baku menurun dan menghambat pengolahan di hilir \parencite{wirastuti2023}. Tinjauan sistematis oleh \textcite{trushna2024} terhadap 82 studi intervensi menunjukkan bahwa perubahan perilaku pemilahan membutuhkan kombinasi edukasi, insentif, dan perbaikan fasilitas fisik. Selain faktor kejenuhan dan kebiasaan pengguna, hambatan struktural seperti dukungan operasional (\textit{grassroot}) yang lemah, jarak lokasi penyetoran yang jauh, dan jadwal pengangkutan yang tidak pasti kerap membuat warga mencampur kembali sampah mereka \parencite{zhang2023}.\verifyblock{bab2_p01}
+
+\subsection{Layanan Penjemputan Langsung (\textit{Doorstep Pickup}) Berbasis Digital}
+
+Pengumpulan terpilah langsung dari rumah warga (\textit{doorstep collection}) mengatasi kendala jarak dan ketidakpastian jadwal. Bukti empiris reformasi pengelolaan sampah di Islandia membuktikan bahwa peralihan menuju pengumpulan terpilah langsung dari rumah menurunkan residu sampah campuran sebesar 37\% dan menekan sampah organik yang terbuang sebesar 54\% \parencite{oskarsson2026}. Pada konteks negara berkembang, studi kualitatif \textcite{moeini2024} mengidentifikasi ketiadaan penjemputan langsung ke rumah dan minimnya pemanfaatan teknologi sebagai penghambat utama pemilahan rumah tangga.\verifyblock{bab2_p02}
+
+Digitalisasi layanan \textit{on-demand doorstep pickup} menggabungkan penandaan koordinat rumah tangga, pemilihan kategori sampah, dan penugasan pengemudi penjemput melalui aplikasi seluler \parencite{wirastuti2023,hihola2026}. Implementasi sistem ojek pengangkut sampah berbasis lokasi (\textit{waste taxi bike}) di Indonesia memperoleh skor kelayakan pengguna (\textit{System Usability Scale}) sebesar 70,125 \parencite{wirastuti2023}. Pada skala operasional terintegrasi, pilot pengumpulan cerdas berbasis \textit{Internet of Things} (IoT) di sepuluh titik wilayah Lahore melaporkan peningkatan efisiensi rute sebesar 32\%, penurunan konsumsi bahan bakar serta emisi sebesar 29\%, kenaikan kapasitas proses sebesar 33\%, dan penghematan pemeliharaan armada sebesar 18\%, meskipun adopsi skala besar masih dibatasi oleh fragmentasi sistem serta ketiadaan standar interoperabilitas \parencite{addas2024}.\verifyblock{bab2_p03}
+
+\subsection{\textit{Circular Economy}, Bank Sampah Komunitas, dan Model \textit{Sedekah Sampah}}
+
+Pendekatan \textit{circular economy} menjaga nilai material tetap berputar dalam ekosistem komunitas untuk menekan timbunan limbah ke pemrosesan akhir \parencite{hidayat2026,tundjungsari2025}. Di Indonesia, model bank sampah komunitas mengubah sampah terpilah menjadi nilai ekonomi yang distribusinya bergantung pada dukungan kelembagaan pengelola, sebagaimana dibuktikan pada studi kasus Bank Sampah Ciamis \parencite{hidayat2026}. Selain skema tabungan atau poin berhadiah seperti pada prototipe \textit{Circonomy} \parencite{tundjungsari2025}, di Indonesia berkembang pula model filantropi lingkungan bernama \textit{sedekah sampah} (\textit{waste sadaqah}) \parencite{yandri2023,masuroh2026}.\verifyblock{bab2_p04}
+
+Berbeda dari bank sampah formal yang mencatat imbal hasil bagi masing-masing nasabah, praktik \textit{sedekah sampah} bersifat sukarela tanpa menuntut imbalan finansial pribadi dan terbukti memicu aksi sosial kolektif sekaligus memperlancar penanganan sampah warga di Yogyakarta \parencite{yandri2023}. Tinjauan sistematis berbasis PRISMA terhadap 84 artikel Scopus rentang 2006 sampai 2026 menegaskan bahwa literatur \textit{sedekah sampah} masih terpisah dari kajian teknologi penjemputan digital \parencite{masuroh2026}. Oleh sebab itu, penyatuan opsi penukaran poin dan jalur \textit{sedekah sampah} tanpa batas berat minimal dalam satu aplikasi dirancang untuk menjangkau keragaman motivasi warga di Komunitas ASA Sumenep.\verifyblock{bab2_p05}
 
 \section{\textit{Smart Farming} dan Ekosistem Komunitas ASA Sumenep}
-% Konsep Smart Farming serta gambaran integrasi antara pengelolaan sampah dan hasil produksi pertanian/peternakan komunitas.
 
-\section{Layanan Penjemputan Berbasis Lokasi (\textit{Location-Based Services})}
-% Konsep Location-Based Services (LBS), pemanfaatan GPS pada perangkat bergerak, model on-demand doorstep booking, serta pelacakan status secara real-time.
+\subsection{Konsep dan Arsitektur \textit{Smart Farming} Berbasis Energi Terbarukan}
 
-\section{Gamifikasi (\textit{Gamification})}
-% Definisi gamifikasi, motivasi intrinsik dan ekstrinsik, serta mekanika poin, level, dan penghargaan (badge/reward) dalam meningkatkan partisipasi masyarakat.
+\textit{Smart Farming} memadukan sensor \textit{Internet of Things} (IoT), konektivitas awan, dan otomasi pengendalian lingkungan untuk meningkatkan efisiensi budidaya sekaligus menekan limbah \parencite{dutta2025}. Pada sistem pertanian tanpa tanah (\textit{soilless agriculture}) seperti hidroponik dan akuaponik, pemantauan sensor secara \textit{real-time} menjaga kestabilan nutrisi, suhu, dan sirkulasi air, meskipun biaya investasi awal dan konsumsi energi masih menjadi tantangan utama \parencite{dutta2025}. Untuk membentuk siklus tertutup lintas komoditas, purwarupa akuaponik bertingkat yang menyusun kolam ikan, kandang unggas, dan tanaman hidroponik secara terpadu terbukti mampu mendaur ulang limbah antarunit dan mempertahankan pH serta sirkulasi air selama masa uji \parencite{rahman2025}. Dari sisi energi dan integrasi aplikasi, sistem pemantauan akuaponik berbasis mikrokontroler ESP32 dengan panel surya dan aplikasi \textit{mobile} Flutter mendukung pengoperasian secara mandiri di lokasi tanpa pasokan listrik stabil \parencite{sunil2025}.\verifyblock{bab2_p06}
 
-\section{\textit{Framework} Flutter dan Sistem Operasi Android}
-% Arsitektur Flutter, single codebase, widget interaktif, ekosistem pustaka pemetaan lokasi, serta pengembangan aplikasi untuk perangkat Android.
+\subsection{Biokonversi Sampah Organik dengan \textit{Black Soldier Fly} dalam Ekonomi Sirkular}
+
+Penghubung utama antara pengelolaan sampah organik rumah tangga dan unit produksi pertanian adalah biokonversi menggunakan larva lalat tentara hitam atau \textit{Black Soldier Fly} (\textit{Hermetia illucens}, disingkat BSF). Proses pengolahan BSF berjalan melalui tahap praperlakuan sampah, pemberian pakan larva, pemisahan larva dan residu, serta pemurnian menjadi biomassa pakan berprotein dan pupuk organik kasgot, dengan laju penurunan bobot sampah sekitar 50\% lebih cepat dibandingkan pengomposan konvensional \parencite{amrul2022}.\verifyblock{bab2_p07}
+
+Tinjauan komprehensif oleh \textcite{tariq2025} mencatat bahwa sistem BSF menghasilkan emisi bersih serendah 12 sampai 17 kg CO$_2$ ekuivalen per ton sampah, menekan populasi patogen, dan mengurai lebih dari 80\% sampah organik dalam dua minggu pada pemeliharaan berbantuan IoT, sembari tetap menuntut pengendalian variasi substrat dan residu logam berat. Selain biomassa larva yang kaya protein dan asam laurat untuk pakan unggas maupun ikan, residu kasgot berfungsi sebagai pembenah media tanam \parencite{amrul2022,tariq2025}. Tinjauan sistematis oleh \textcite{patria2026} juga menunjukkan bahwa teknologi biokonversi BSF sangat sesuai diterapkan secara terdesentralisasi di Indonesia karena kebutuhan lahannya kecil, pengoperasiannya sederhana, dan investasinya relatif rendah.\verifyblock{bab2_p08}
+
+\subsection{Ekosistem \textit{Smart Farming} Komunitas ASA Sumenep dan Peran Pengguna}
+
+Dalam konteks penelitian ini, Komunitas ASA Sumenep merancang ekosistem pertanian sirkular terpadu di Kabupaten Sumenep yang menghubungkan layanan penjemputan sampah warga dengan enam subsistem produksi dan utilitas, yaitu \textit{Smart Chicken}, \textit{Smart Maggot}, \textit{Smart Hydroponic}, \textit{Smart CatFish} dan \textit{Smart Aquaponic}, \textit{Smart Corn}, serta \textit{Smart Energy} berbasis PLTS \textit{off-grid} dan manajemen air. Alur material dipisahkan menurut jenisnya: sampah organik dari rumah tangga maupun mitra usaha (hotel, restoran, dan warung) dikirim ke titik pengumpulan di Lenteng (lahan \textit{Smart Farming}) sebagai pakan unit \textit{Smart Maggot} untuk menghasilkan pakan ayam dan ikan, sedangkan sampah anorganik (botol plastik, kertas, kardus, dan gelas plastik) disalurkan ke titik pengumpulan di Dinas Lingkungan Hidup (DLH) Kota Sumenep. Sebaliknya, hasil panen \textit{Smart Farming} berupa telur, ikan, dan sayuran hidroponik menjadi produk penukaran poin warga. Peran pengguna di dalam sistem terbagi atas \textit{Masyarakat Umum} (penyetor dan penukar poin), \textit{Driver pickup} berarmada Viar, \textit{Admin Komunitas} yang terhubung dengan web \textit{Smart Farming}, serta \textit{Petani Lokal} dan pihak \textit{Manajerial}.
+
+\begin{draftnote}
+Data kapasitas produksi riil per unit, volume pasokan harian saat ini, serta penetapan nama pengurus penanggung jawab tiap peran di lapangan pada Komunitas ASA Sumenep akan dilengkapi setelah wawancara langsung dengan pengurus komunitas dan pengelola unit \textit{Smart Farming}.
+\end{draftnote}
+
+\section{Layanan Berbasis Lokasi (\textit{Location-Based Services}) dan Pelacakan GPS \textit{Real-Time}}
+
+\subsection{Konsep \textit{Location-Based Services} (LBS) pada Penjemputan Sampah}
+
+\textit{Location-Based Services} (LBS) memanfaatkan posisi geografis perangkat seluler untuk mendukung penandaan titik lokasi penjemputan, pencocokan petugas terdekat, visualisasi rute, dan navigasi ke alamat pengguna \parencite{alrasyid2024,wirastuti2023}. Pada implementasi penjemputan berbasis aplikasi, perhitungan kedekatan jarak geografis antara koordinat warga dan posisi pengemudi kerap menggunakan rumus \textit{Haversine} di atas peta digital \textit{Google Maps API/SDK} \parencite{wirastuti2023,alrasyid2024}. Pengembangan layanan logistik sesuai permintaan juga melengkapi peta dengan garis rute (\textit{polyline}), estimasi waktu tiba dinamis, serta deteksi batas kedatangan spasial (\textit{geofencing}) ketika pengemudi memasuki radius lokasi penjemputan \parencite{rosli2026}.\verifyblock{bab2_p09}
+
+\subsection{Akurasi Geolokasi GPS pada Perangkat Android}
+
+Pada perangkat bergerak Android, pembacaan posisi mengandalkan layanan \textit{Fused Location Provider} yang menggabungkan sinyal satelit \textit{Global Navigation Satellite System} (GNSS/GPS), titik akses Wi-Fi, dan menara seluler agar aplikasi memperoleh koordinat terbaik yang tersedia \parencite{palathinkal2026}. Pengujian akurasi GNSS pada berbagai kondisi lapangan oleh \textcite{palathinkal2026} membuktikan bahwa lingkungan operasional merupakan faktor utama penyebab galat lokasi, di mana area dalam ruang dan kawasan padat bangunan menurunkan ketepatan posisi secara konsisten dibandingkan ruang terbuka. Kendala lapangan serupa ditemukan pada prototipe penjemputan barang daur ulang di Kota Manado yang mencatat keterlambatan pembaruan GPS saat kekuatan sinyal seluler lemah \parencite{hihola2026}. Oleh karena itu, penandaan koordinat GPS otomatis perlu didampingi fitur penyesuaian pin peta manual dan catatan patokan alamat untuk menjangkau permukiman padat di Sumenep.\verifyblock{bab2_p10}
+
+\subsection{Sinkronisasi Data dan Pelacakan Armada \textit{Real-Time} untuk Pengemudi Viar}
+
+Pemantauan status penjemputan dan pelacakan posisi petugas pengangkut (pengemudi Viar) secara langsung membutuhkan sinkronisasi koordinat antara aplikasi pengemudi, basis data awan, dan aplikasi warga. Dalam arsitektur Android dan Flutter, layanan awan \textit{real-time} seperti \textit{Firebase Realtime Database} dan \textit{Cloud Firestore} banyak digunakan untuk mengalirkan pembaruan koordinat langsung pada peta tanpa membangun infrastruktur peladen dari nol, disertai \textit{Firebase Cloud Messaging} (FCM) untuk mengirimkan notifikasi perubahan status ketika aplikasi berada di latar belakang \parencite{alrasyid2024,hihola2026,rosli2026}. Pengaturan aliran data lokasi dan telemetri di lapangan juga perlu memperhatikan efisiensi jaringan seluler dan kestabilan koneksi agar pembaruan status penjemputan tetap terprediksi bagi warga \parencite{addas2024,hihola2026}.\verifyblock{bab2_p11}
+
+\section{Gamifikasi (\textit{Gamification}) dan Mekanisme Insentif Partisipasi}
+
+\subsection{Konsep dan Kerangka Perancangan Gamifikasi}
+
+Gamifikasi merupakan penerapan elemen desain permainan dalam konteks non-permainan untuk membentuk keterlibatan, interaksi, dan motivasi pengguna \parencite{khaldi2023}. Dalam pengembangan intervensi perubahan perilaku ramah lingkungan, desain sistem yang terstruktur oleh kerangka teori dan umpan balik aktif lebih efektif dibandingkan sekadar penyajian informasi edukatif \parencite{trushna2024,moeini2024}. Tiga kerangka konseptual yang banyak dirujuk adalah \textit{Self-Determination Theory} (SDT) yang menekankan pemenuhan kebutuhan otonomi, kompetensi, dan keterhubungan sosial, kerangka \textit{Octalysis} yang memetakan delapan pendorong motivasi intrinsik maupun ekstrinsik, serta kerangka \textit{Mechanics, Dynamics, Aesthetics} (MDA) yang menghubungkan mekanika sistem dengan dinamika perilaku pengguna \parencite{khaldi2023}. Tinjauan sistematis \textcite{khaldi2023} menemukan bahwa hanya 9 dari 39 studi gamifikasi primer yang berlandaskan teori motivasi secara eksplisit, sehingga perancangan fitur gamifikasi pada penelitian ini diturunkan langsung dari pendorong motivasi yang jelas.\verifyblock{bab2_p12}
+
+\subsection{Motivasi Intrinsik, Ekstrinsik, dan Keberlanjutan Perilaku}
+
+Partisipasi rumah tangga dalam pemilahan sampah dipengaruhi oleh perpaduan motivasi ekstrinsik dan intrinsik. Survei terhadap 1.058 rumah tangga di Tiongkok membuktikan bahwa insentif ekstrinsik berupa poin yang dapat ditukarkan di toko lokal merupakan pendorong paling efektif untuk meningkatkan frekuensi pemilahan sampah \parencite{zhao2022}. Lebih lanjut, analisis terhadap data survei rumah tangga oleh \textcite{han2023} mengungkap adanya efek komplementer ketika insentif ekonomi digabungkan dengan insentif reputasi atau pencapaian sosial, sehingga menghasilkan tingkat partisipasi pemilahan yang lebih tinggi daripada insentif tunggal.\verifyblock{bab2_p13}
+
+Di sisi keberlanjutan jangka panjang, tinjauan sistematis gamifikasi limbah pangan oleh \textcite{santos2025} memperingatkan bahwa keterlibatan pengguna dapat menurun setelah efek kebaruan (\textit{novelty effect}) memudar apabila sistem tidak memiliki tantangan bertahap dan dukungan motivasi berkelanjutan. Bukti empiris uji coba terkontrol selama 30 hari pada 47 peserta menunjukkan bahwa skema koin dan insentif terstruktur menghasilkan keunggulan retensi minggu keempat sebesar 45 poin persentase dibandingkan kelompok tanpa insentif \parencite{dongre2026}. Pada ekosistem Komunitas ASA Sumenep, penyediaan barter poin hasil \textit{Smart Farming} (ekstrinsik), capaian \textit{level} serta \textit{badge} (reputasi), dan jalur \textit{sedekah sampah} (intrinsik prososial) saling melengkapi untuk menjaga konsistensi partisipasi warga.\verifyblock{bab2_p14}
+
+\subsection{Mekanika Inti: Poin, \textit{Level}, Penghargaan (\textit{Badge/Reward}), dan Penukaran}
+
+Mekanika inti yang umum diterapkan pada aplikasi pengelolaan sampah meliputi poin, \textit{level}, lencana penghargaan (\textit{badge/reward}), papan peringkat (\textit{leaderboard}), dan penukaran imbalan \parencite{tundjungsari2025,yulianti2025}. Pada prototipe bank sampah \textit{Circonomy} di Indonesia, integrasi poin berdasarkan bobot sampah, \textit{leaderboard}, tantangan, dan penukaran voucer atau barang memotivasi seluruh 10 partisipan uji dan dinilai mudah digunakan oleh 80\% partisipan \parencite{tundjungsari2025}. Demikian pula, platform \textit{Rubbish Go} mengombinasikan poin, \textit{level}, dan \textit{badge} untuk memperkuat kepuasan pengguna \parencite{yulianti2025}. Mengacu pada bukti tersebut, aplikasi dalam penelitian ini memberikan poin dari setiap setoran terverifikasi (selain jalur sedekah sampah), menaikkan \textit{level} dan \textit{badge} berdasarkan konsistensi kontribusi, serta menyediakan katalog penukaran poin dengan produk \textit{Smart Farming} Komunitas ASA Sumenep \parencite{zhao2022,tundjungsari2025}.\verifyblock{bab2_p15}
+
+\section{\textit{Framework} Flutter, Sistem Operasi Android, dan Pustaka Pemetaan Lokasi}
+
+\subsection{Sistem Operasi Android dan Layanan Lokasi Perangkat}
+
+Sistem operasi Android menjadi platform sasaran karena dominasi penggunaannya pada perangkat bergerak masyarakat serta dukungan penuh terhadap layanan lokasi sistem. Akses geolokasi pada Android memanfaatkan sensor gabungan GNSS, jaringan seluler, dan Wi-Fi melalui \textit{Fused Location Provider} guna menjaga keseimbangan antara ketepatan koordinat dan efisiensi baterai perangkat \parencite{palathinkal2026}. Selain layanan lokasi, ekosistem Android mendukung eksekusi layanan latar belakang dan pengiriman notifikasi waktu nyata melalui FCM untuk menginformasikan status penjemputan kepada warga \parencite{alrasyid2024}.\verifyblock{bab2_p16}
+
+\subsection{Arsitektur dan Kinerja \textit{Framework} Flutter}
+
+Flutter merupakan \textit{framework} pengembangan aplikasi berbasis bahasa Dart yang menyusun antarmuka melalui hierarki \textit{widget} reaktif dan dikompilasi langsung ke kode mesin \textit{native} tanpa memerlukan \textit{web view} maupun jembatan eksekusi JavaScript \parencite{oliveira2023,diansyah2025}. Pendekatan kompilasi langsung tersebut menjaga kelancaran animasi dan responsivitas antarmuka yang penting bagi komponen gamifikasi serta peta interaktif \parencite{oliveira2023}.\verifyblock{bab2_p17}
+
+Evaluasi empiris terhadap Android Studio menunjukkan bahwa penggunaan Flutter mampu memangkas waktu pengembangan sebesar 27,8\% dan volume kode hingga 32,7\%, merender bingkai 28\% lebih cepat dengan animasi yang halus, serta memperoleh skor \textit{System Usability Scale} 82,4 berbanding 78,9, meskipun mengonsumsi memori 18,1\% lebih besar dan beban CPU 27,6\% lebih tinggi \parencite{diansyah2025}. Analisis tolok ukur lintas sepuluh aplikasi oleh \textcite{oliveira2023} juga mengonfirmasi bahwa di antara \textit{framework} lintas platform, Flutter umumnya menimbulkan beban energi dan waktu eksekusi paling rendah dibandingkan \textit{React Native}. Kondisi tersebut menjadikan Flutter sesuai untuk pembangunan aplikasi Android secara efisien dengan tetap membuka peluang ekspansi lintas platform pada pengembangan lanjutan \parencite{diansyah2025}.\verifyblock{bab2_p18}
+
+\subsection{Ekosistem Pustaka Pemetaan Lokasi dan Sinkronisasi pada Flutter}
+
+Dalam pengembangan aplikasi penjemputan dan pelacakan berbasis Android, Flutter menyediakan pustaka terpadu untuk mengakses peta digital, sensor GPS, dan basis data \textit{real-time} awan. Kombinasi Flutter dengan \textit{Google Maps API}, pustaka geolokasi, serta \textit{Firebase Realtime Database} atau \textit{Cloud Firestore} terbukti andal dalam mengalirkan pembaruan koordinat pengumpul barang daur ulang secara langsung dengan tingkat keberhasilan uji fungsional 98\% (124 dari 126 kasus uji) \parencite{hihola2026}, mendukung sistem daur ulang multi-peran dengan tingkat penyelesaian permintaan 89\% \parencite{banik2025}, memvisualisasikan rute dan deteksi kedatangan secara langsung \parencite{rosli2026}, serta menghubungkan aplikasi seluler dengan data pemantauan IoT \textit{Smart Farming} \parencite{sunil2025}.\verifyblock{bab2_p19}
 
 \section{Penelitian Terdahulu (\textit{State of the Art})}
-% Ringkasan dan matriks perbandingan penelitian terdahulu yang relevan dengan topik penjemputan sampah berbasis lokasi, gamifikasi, dan ekonomi sirkular.
+
+\subsection{Aplikasi Penjemputan Sampah Berbasis Lokasi dan Aplikasi Sampah Bergamifikasi}
+
+Kajian literatur periode 2021 sampai 2026 memperlihatkan bahwa pengembangan aplikasi pengelolaan sampah cenderung terpecah ke dalam dua arus terpisah. Pada arus pertama, studi yang berfokus pada layanan berbasis lokasi dan pelacakan telah membangun alur pengajuan penjemputan ke rumah, seperti aplikasi ojek pengangkut sampah berbasis \textit{Google Maps API} dan rumus \textit{Haversine} dengan skor SUS 70,125 \parencite{wirastuti2023}, sistem dua peran Android \textit{SIMOSA} dengan uji \textit{black-box} 100\% namun tanpa pelacakan GPS pengemudi secara kontinu saat pengangkutan \parencite{alrasyid2024}, serta prototipe Flutter pengumpulan rongsokan di Kota Manado dengan pelacakan langsung dan keberhasilan uji 98\% tanpa fitur gamifikasi \parencite{hihola2026}. Di luar domain sampah, \textcite{rosli2026} menunjukkan kelengkapan siklus pelacakan Flutter dan Firestore menggunakan garis rute serta batas kedatangan spasial.\verifyblock{bab2_p20}
+
+Pada arus kedua, studi aplikasi sampah bergamifikasi berfokus pada poin, \textit{level}, dan hadiah untuk mendorong pemilahan, tetapi jarang memiliki fitur pelacakan pengemudi secara langsung maupun keterhubungan dengan sektor pertanian lokal. Di Indonesia, \textit{Circonomy} memotivasi 100\% dari 10 partisipan lewat poin, \textit{leaderboard}, \textit{badge}, dan penukaran voucer berbasis tempat sampah IoT tanpa layanan \textit{doorstep pickup} \parencite{tundjungsari2025}, sementara \textit{Rubbish Go} memadukan pelaporan GPS, jadwal penjemputan, poin, \textit{level}, \textit{badge}, dan \textit{leaderboard} dengan kepuasan navigasi 85\%, namun belum memiliki pelacakan pengemudi langsung dan imbalan nyatanya masih ditunda \parencite{yulianti2025}. Studi lain seperti \textit{WCycleBD} berbasis Flutter dan Firebase mencatat penyelesaian 57 dari 64 permintaan (89\%) dan skor kegunaan 4,4 dari 5 dengan tiga peran tanpa peta pengemudi \parencite{banik2025}, sedangkan \textit{EcoSort} berbasis QR \textit{drop-off} menunjukkan peningkatan retensi minggu keempat sebesar 45 poin persentase melalui ekonomi koin dan voucer \parencite{dongre2026}.\verifyblock{bab2_p21}
+
+\subsection{Matriks Perbandingan dan Kesenjangan Penelitian (\textit{Research Gap})}
+
+Perbandingan posisi penelitian ini terhadap tujuh studi terdahulu yang paling relevan dirangkum pada Tabel~\ref{tab:state_of_the_art}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matriks Perbandingan Penelitian Terdahulu (\textit{State of the Art})}
+  \label{tab:state_of_the_art}
+  {\footnotesize\setstretch{1.15}\setlength{\tabcolsep}{3.5pt}\hyphenpenalty=50
+  \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.05cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}X|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.25cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.3cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{1.75cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.35cm}|}
+    \hline
+    \textbf{Peneliti (Tahun)} & \textbf{Platform \& Fokus} & \textbf{LBS \& \textit{Tracking}} & \textbf{Gamifikasi \& Setor} & \textbf{\textit{Smart Farming}} & \textbf{Evaluasi \& Celah} \\
+    \hline
+    \textcite{wirastuti2023} & Android GIS ojek sampah (\textit{Google Maps API}, \textit{Haversine}) & Pin GPS, pencocokan \textit{driver} terdekat & Poin tukar sampah (tanpa \textit{level}, \textit{badge}, dan sedekah) & Tidak ada & \textit{Black-Box}; SUS 70,125; belum ada optimasi rute \\
+    \hline
+    \textcite{alrasyid2024} & \textit{SIMOSA}: Android native, Firebase, Google Maps SDK & Pin GPS, pencocokan, status FCM & Tidak ada & Tidak ada & \textit{Black-Box} 100\%; tanpa pelacakan GPS kontinu \\
+    \hline
+    \textcite{hihola2026} & Flutter/Dart, Firebase RTDB, Google Maps API & Pengajuan \textit{pickup} \& \textit{live GPS} kolektor & Tidak ada & Tidak ada & Uji 124/126 (98\%); tanpa gamifikasi \& pertanian \\
+    \hline
+    \textcite{tundjungsari2025} & \textit{Circonomy}: IoT \textit{smart bin}, aplikasi \textit{mobile}, web semantik & Tidak ada (\textit{drop-off} di bak pintar) & Poin, \textit{leaderboard}, tantangan, \textit{badge}, voucer & Tidak ada (hanya barang dan voucer) & 100\% termotivasi (10 user); tanpa \textit{doorstep pickup} \\
+    \hline
+    \textcite{banik2025} & \textit{WCycleBD}: Flutter, Firebase, 3 peran pengguna & Pelacakan status order (tanpa peta \textit{driver}) & Poin \& kampanye lingkungan & Tidak ada & 57/64 order (89\%); skor guna 4,4/5 \\
+    \hline
+    \textcite{yulianti2025} & \textit{Rubbish Go}: aplikasi \textit{mobile} sampah komunitas & Laporan GPS \& jadwal \textit{pickup} (tanpa \textit{live map}) & Poin, \textit{badge}, \textit{level}, \textit{leaderboard} & Tidak ada (hadiah nyata tertunda) & Kepuasan navigasi 85\%; imbalan belum terhubung \\
+    \hline
+    \textcite{dongre2026} & \textit{EcoSort}: AI klasifikasi, verifikasi QR & Setor QR \textit{drop-off} (tanpa \textit{driver}) & Koin, pelacak karbon, voucer & Tidak ada & Pilot 30 hari (N = 47); retensi +45 poin persentase \\
+    \hline
+    \textbf{Penelitian yang Diusulkan (2026)} & \textbf{Flutter Android ekosistem ASA Sumenep} & \textbf{Pin GPS, status \textit{real-time}, \textit{live tracking driver} Viar} & \textbf{Poin, \textit{level}, \textit{badge}, jalur sedekah sampah} & \textbf{Barter telur, ikan, \& sayur hidroponik} & \textbf{Integrasi utuh; uji \textit{Black-Box} \& SUS/UAT} \\
+    \hline
+  \end{tabularx}}
+\end{table}\verifyblock{bab2_tab1}
+
+Berdasarkan pemetaan pada Tabel~\ref{tab:state_of_the_art}, terdapat tiga celah penelitian utama yang menjadi kebaruan dalam penelitian ini. Pertama, aplikasi penjemputan sampah berbasis LBS di literatur belum memadukan \textit{live tracking} pengemudi secara langsung dengan mekanisme gamifikasi yang lengkap. Kedua, belum ditemukan studi aplikasi penjemputan sampah yang menyediakan skema insentif gamifikasi (poin, \textit{level}, dan \textit{badge/reward}) sekaligus dengan jalur sukarela \textit{sedekah sampah} tanpa batas berat minimum. Ketiga, mekanisme penukaran poin pada aplikasi terdahulu terbatas pada voucer belanja, barang umum, atau uang tunai, sehingga integrasi penukaran poin secara langsung dengan komoditas pangan lokal hasil \textit{Smart Farming} (telur, ikan, dan sayuran hidroponik) sebagai penggerak siklus \textit{circular economy} Komunitas ASA Sumenep belum pernah dikembangkan dan dievaluasi secara menyeluruh.

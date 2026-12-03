@@ -102,6 +102,25 @@
 \newif\ifdraftchapterhl
 \draftchapterhlfalse
 
+% --- Mode Verifikasi Sitasi Pribadi (aktif hanya lewat scripts/build_verify_pdf.sh) ---
+\newif\ifverifynotes
+\ifdefined\enableverifynotes
+  \verifynotestrue
+\else
+  \verifynotesfalse
+\fi
+
+\definecolor{verifybg}{RGB}{244,248,252}
+\definecolor{verifyborder}{RGB}{70,120,175}
+
+\newcommand{\verifyblock}[1]{%
+  \ifverifynotes
+    \ifcsname verify@#1\endcsname
+      \csname verify@#1\endcsname
+    \fi
+  \fi
+}
+
 % --- Label Bahasa Indonesia untuk Elemen Otomatis ---
 \addto\captionsindonesian{%
   \renewcommand{\contentsname}{DAFTAR ISI}%

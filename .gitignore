@@ -57,6 +57,8 @@ data/processed/*
 
 # Catatan Pribadi Lokal (tidak di-push ke remote)
 notes/catatan_pribadi.md
+references/pdfs/
+notes/verify_blocks.tex
 
 # File Sistem Operasi
 .DS_Store
