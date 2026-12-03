@@ -230,12 +230,21 @@
 % --- Tabel & Caption ---
 \usepackage{array}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{tabularx}
 \usepackage{caption}
 \captionsetup{
   font=normalsize,
   labelfont=bf,
   labelsep=space
+}
+\captionsetup[table]{
+  font={footnotesize,stretch=1.15},
+  labelfont=bf,
+  labelsep=space,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=6pt
 }
 
 \usepackage{xurl}

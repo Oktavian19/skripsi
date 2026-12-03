@@ -94,34 +94,62 @@ Pada arus kedua, studi aplikasi sampah bergamifikasi berfokus pada poin, \textit
 
 \subsection{Matriks Perbandingan dan Kesenjangan Penelitian (\textit{Research Gap})}
 
-Perbandingan posisi penelitian ini terhadap tujuh studi terdahulu yang paling relevan dirangkum pada Tabel~\ref{tab:state_of_the_art}.
+Perbandingan posisi penelitian ini terhadap tujuh studi terdahulu yang paling relevan dibagi ke dalam dua matriks agar setiap dimensi mudah dibaca, yaitu perbandingan arsitektur serta fitur utama pada Tabel~\ref{tab:state_of_the_art_fitur} dan perbandingan integrasi \textit{Smart Farming}, evaluasi, serta celah penelitian pada Tabel~\ref{tab:state_of_the_art_evaluasi}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
-  \caption{Matriks Perbandingan Penelitian Terdahulu (\textit{State of the Art})}
-  \label{tab:state_of_the_art}
-  {\footnotesize\setstretch{1.15}\setlength{\tabcolsep}{3.5pt}\hyphenpenalty=50
-  \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.05cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}X|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.25cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.3cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{1.75cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.35cm}|}
+  \caption{Perbandingan Arsitektur, Layanan Lokasi, dan Gamifikasi Penelitian Terdahulu}
+  \label{tab:state_of_the_art_fitur}
+  {\footnotesize\setstretch{1.15}\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}\hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.95cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{3.40cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{3.40cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}X|}
     \hline
-    \textbf{Peneliti (Tahun)} & \textbf{Platform \& Fokus} & \textbf{LBS \& \textit{Tracking}} & \textbf{Gamifikasi \& Setor} & \textbf{\textit{Smart Farming}} & \textbf{Evaluasi \& Celah} \\
+    \textbf{Peneliti (Tahun)} & \textbf{Platform \& Fokus Sistem} & \textbf{Layanan Lokasi \& Pelacakan} & \textbf{Gamifikasi \& Jalur Sedekah} \\
     \hline
-    \textcite{wirastuti2023} & Android GIS ojek sampah (\textit{Google Maps API}, \textit{Haversine}) & Pin GPS, pencocokan \textit{driver} terdekat & Poin tukar sampah (tanpa \textit{level}, \textit{badge}, dan sedekah) & Tidak ada & \textit{Black-Box}; SUS 70,125; belum ada optimasi rute \\
+    \textcite{wirastuti2023} & Android GIS ojek sampah (\textit{Google Maps API}, \textit{Haversine}) & Pin GPS dan pencocokan pengemudi terdekat & Poin tukar sampah (tanpa \textit{level}, \textit{badge}, dan sedekah) \\
     \hline
-    \textcite{alrasyid2024} & \textit{SIMOSA}: Android native, Firebase, Google Maps SDK & Pin GPS, pencocokan, status FCM & Tidak ada & Tidak ada & \textit{Black-Box} 100\%; tanpa pelacakan GPS kontinu \\
+    \textcite{alrasyid2024} & \textit{SIMOSA}: Android \textit{native}, Firebase, \textit{Google Maps SDK} & Pin GPS, pencocokan pengemudi, status FCM & Tidak ada \\
     \hline
-    \textcite{hihola2026} & Flutter/Dart, Firebase RTDB, Google Maps API & Pengajuan \textit{pickup} \& \textit{live GPS} kolektor & Tidak ada & Tidak ada & Uji 124/126 (98\%); tanpa gamifikasi \& pertanian \\
+    \textcite{hihola2026} & Flutter/Dart, \textit{Firebase RTDB}, \textit{Google Maps API} & Pengajuan \textit{pickup} dan \textit{live GPS} kolektor & Tidak ada \\
     \hline
-    \textcite{tundjungsari2025} & \textit{Circonomy}: IoT \textit{smart bin}, aplikasi \textit{mobile}, web semantik & Tidak ada (\textit{drop-off} di bak pintar) & Poin, \textit{leaderboard}, tantangan, \textit{badge}, voucer & Tidak ada (hanya barang dan voucer) & 100\% termotivasi (10 user); tanpa \textit{doorstep pickup} \\
+    \textcite{tundjungsari2025} & \textit{Circonomy}: IoT \textit{smart bin}, aplikasi \textit{mobile}, web semantik & Tidak ada (\textit{drop-off} di bak pintar) & Poin, \textit{leaderboard}, tantangan, \textit{badge}, voucer \\
     \hline
-    \textcite{banik2025} & \textit{WCycleBD}: Flutter, Firebase, 3 peran pengguna & Pelacakan status order (tanpa peta \textit{driver}) & Poin \& kampanye lingkungan & Tidak ada & 57/64 order (89\%); skor guna 4,4/5 \\
+    \textcite{banik2025} & \textit{WCycleBD}: Flutter, Firebase, aplikasi tiga peran & Pelacakan status pesanan (tanpa peta pengemudi) & Poin dan kampanye lingkungan \\
     \hline
-    \textcite{yulianti2025} & \textit{Rubbish Go}: aplikasi \textit{mobile} sampah komunitas & Laporan GPS \& jadwal \textit{pickup} (tanpa \textit{live map}) & Poin, \textit{badge}, \textit{level}, \textit{leaderboard} & Tidak ada (hadiah nyata tertunda) & Kepuasan navigasi 85\%; imbalan belum terhubung \\
+    \textcite{yulianti2025} & \textit{Rubbish Go}: aplikasi \textit{mobile} sampah komunitas & Laporan GPS dan jadwal \textit{pickup} (tanpa \textit{live map}) & Poin, \textit{badge}, \textit{level}, dan \textit{leaderboard} \\
     \hline
-    \textcite{dongre2026} & \textit{EcoSort}: AI klasifikasi, verifikasi QR & Setor QR \textit{drop-off} (tanpa \textit{driver}) & Koin, pelacak karbon, voucer & Tidak ada & Pilot 30 hari (N = 47); retensi +45 poin persentase \\
+    \textcite{dongre2026} & \textit{EcoSort}: AI klasifikasi sampah dan verifikasi QR & Setor QR \textit{drop-off} (tanpa pengemudi) & Koin, pelacak karbon, dan voucer \\
     \hline
-    \textbf{Penelitian yang Diusulkan (2026)} & \textbf{Flutter Android ekosistem ASA Sumenep} & \textbf{Pin GPS, status \textit{real-time}, \textit{live tracking driver} Viar} & \textbf{Poin, \textit{level}, \textit{badge}, jalur sedekah sampah} & \textbf{Barter telur, ikan, \& sayur hidroponik} & \textbf{Integrasi utuh; uji \textit{Black-Box} \& SUS/UAT} \\
+    \textbf{Penelitian yang Diusulkan (2026)} & \textbf{Aplikasi Android Flutter ekosistem ASA Sumenep} & \textbf{Pin GPS, status \textit{real-time}, dan \textit{live tracking driver} Viar} & \textbf{Poin, \textit{level}, \textit{badge}, dan jalur sedekah sampah} \\
     \hline
   \end{tabularx}}
 \end{table}\verifyblock{bab2_tab1}
 
-Berdasarkan pemetaan pada Tabel~\ref{tab:state_of_the_art}, terdapat tiga celah penelitian utama yang menjadi kebaruan dalam penelitian ini. Pertama, aplikasi penjemputan sampah berbasis LBS di literatur belum memadukan \textit{live tracking} pengemudi secara langsung dengan mekanisme gamifikasi yang lengkap. Kedua, belum ditemukan studi aplikasi penjemputan sampah yang menyediakan skema insentif gamifikasi (poin, \textit{level}, dan \textit{badge/reward}) sekaligus dengan jalur sukarela \textit{sedekah sampah} tanpa batas berat minimum. Ketiga, mekanisme penukaran poin pada aplikasi terdahulu terbatas pada voucer belanja, barang umum, atau uang tunai, sehingga integrasi penukaran poin secara langsung dengan komoditas pangan lokal hasil \textit{Smart Farming} (telur, ikan, dan sayuran hidroponik) sebagai penggerak siklus \textit{circular economy} Komunitas ASA Sumenep belum pernah dikembangkan dan dievaluasi secara menyeluruh.
+\begin{table}[H]
+  \centering
+  \caption{Perbandingan Integrasi \textit{Smart Farming}, Evaluasi, dan Celah Penelitian Terdahulu}
+  \label{tab:state_of_the_art_evaluasi}
+  {\footnotesize\setstretch{1.15}\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}\hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.95cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{3.10cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{3.45cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}X|}
+    \hline
+    \textbf{Peneliti (Tahun)} & \textbf{Integrasi \textit{Smart Farming}} & \textbf{Metode \& Hasil Evaluasi} & \textbf{Celah Penelitian Utama} \\
+    \hline
+    \textcite{wirastuti2023} & Tidak ada & Uji \textit{Black-Box}; skor SUS 70,125 & Belum ada optimasi rute maupun integrasi \textit{Smart Farming} \\
+    \hline
+    \textcite{alrasyid2024} & Tidak ada & Uji \textit{Black-Box} lulus 100\% & Tanpa pelacakan GPS kontinu pengemudi, gamifikasi, dan sedekah \\
+    \hline
+    \textcite{hihola2026} & Tidak ada & Uji fungsional 124/126 kasus (98\%) & Belum memiliki gamifikasi, sedekah sampah, dan integrasi pertanian \\
+    \hline
+    \textcite{tundjungsari2025} & Tidak ada (hanya barang dan voucer) & 100\% partisipan termotivasi (10 pengguna) & Tidak mendukung layanan \textit{doorstep pickup} dan barter hasil tani \\
+    \hline
+    \textcite{banik2025} & Tidak ada & 57/64 permintaan selesai (89\%); skor guna 4,4/5 & Belum ada peta \textit{live tracking} pengemudi, sedekah, dan hasil tani \\
+    \hline
+    \textcite{yulianti2025} & Tidak ada (hadiah nyata masih ditunda) & Kepuasan navigasi pengguna mencapai 85\% & Imbalan nyata belum terhubung dan tanpa pelacakan pengemudi \\
+    \hline
+    \textcite{dongre2026} & Tidak ada & Pilot 30 hari ($N = 47$); retensi +45 poin persentase & Tanpa penjemputan \textit{doorstep}, sedekah sampah, dan produk tani \\
+    \hline
+    \textbf{Penelitian yang Diusulkan (2026)} & \textbf{Penukaran poin ke telur, ikan, dan sayur hidroponik} & \textbf{Uji \textit{Black-Box} dan evaluasi pengguna SUS/UAT} & \textbf{Integrasi utuh LBS, gamifikasi, sedekah, dan \textit{Smart Farming}} \\
+    \hline
+  \end{tabularx}}
+\end{table}\verifyblock{bab2_tab2}
+
+Berdasarkan pemetaan pada Tabel~\ref{tab:state_of_the_art_fitur} dan Tabel~\ref{tab:state_of_the_art_evaluasi}, terdapat tiga celah penelitian utama yang menjadi kebaruan dalam penelitian ini. Pertama, aplikasi penjemputan sampah berbasis LBS di literatur belum memadukan \textit{live tracking} pengemudi secara langsung dengan mekanisme gamifikasi yang lengkap. Kedua, belum ditemukan studi aplikasi penjemputan sampah yang menyediakan skema insentif gamifikasi (poin, \textit{level}, dan \textit{badge/reward}) sekaligus dengan jalur sukarela \textit{sedekah sampah} tanpa batas berat minimum. Ketiga, mekanisme penukaran poin pada aplikasi terdahulu terbatas pada voucer belanja, barang umum, atau uang tunai, sehingga integrasi penukaran poin secara langsung dengan komoditas pangan lokal hasil \textit{Smart Farming} (telur, ikan, dan sayuran hidroponik) sebagai penggerak siklus \textit{circular economy} Komunitas ASA Sumenep belum pernah dikembangkan dan dievaluasi secara menyeluruh.

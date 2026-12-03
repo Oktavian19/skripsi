@@ -344,7 +344,7 @@ def parse_chapters() -> list[dict]:
             if not block_id or not text:
                 return
             sec_label = f"{chap_name} ({cur_sub or cur_sec})"
-            if block_id == "bab2_tab1":
+            if block_id.startswith("bab2_tab"):
                 claims = []
                 for ln in text.splitlines():
                     if "\\textcite{" in ln:
