@@ -248,3 +248,12 @@ Untuk menghindari daftar pustaka yang terlalu gemuk serta menjaga pemanfaatan su
 
 - **Referensi Bab I yang dipakai ulang di Bab II (7 artikel):** `trushna2024`, `zhang2023`, `oskarsson2026`, `moeini2024`, `hidayat2026`, `zhao2022`, `han2023`
 - **Referensi Tambahan Bab II lintas sub-bab (22 artikel):** `yandri2023`, `masuroh2026`, `addas2024`, `dutta2025`, `rahman2025`, `sunil2025`, `amrul2022`, `tariq2025`, `patria2026`, `wirastuti2023`, `alrasyid2024`, `hihola2026`, `palathinkal2026`, `rosli2026`, `khaldi2023`, `santos2025`, `tundjungsari2025`, `yulianti2025`, `dongre2026`, `diansyah2025`, `oliveira2023`, `banik2025`
+
+---
+
+### Referensi Tambahan Bab III (Metodologi Pengembangan & Evaluasi, 3 Artikel Baru + Reused Bib)
+Untuk menjaga efisiensi daftar pustaka tanpa tumpang tindih, Bab III memanfaatkan sitasi yang telah terdaftar (`alrasyid2024`, `hihola2026`, `rosli2026`, `wirastuti2023`) dan menambahkan tiga referensi inti 2022-2026 yang terverifikasi via Crossref dan Unpaywall:
+
+- **`rachmawati2023`** | Rachmawati, O. C. R., Wardani, D. K., Fatihia, W. M., Fariza, A., & Rante, H. (2023). *Implementing Agile Scrum Methodology in The Development of SICITRA Mobile Application*. Jurnal RESTI, 7(1), 41-50. DOI: `10.29207/resti.v7i1.4688`. Mendukung penerapan metode Agile berbasis iterasi dan *sprint* pada pengembangan aplikasi *mobile*.
+- **`gismara2026`** | Gismara, R., & Nugroho, H. W. (2026). *Functional and User Acceptance Evaluation of a GIS-Based Investment Information System*. Journal of Applied Informatics and Computing (JAIC), 10(2), 1321-1328. DOI: `10.30871/jaic.v10i2.12236`. Mendukung kerangka evaluasi terpadu *Black-Box Testing* (verifikasi spesifikasi masukan-keluaran tanpa inspeksi kode) serta *User Acceptance Testing* (UAT) bersama pemangku kepentingan.
+- **`hyzy2022`** | Hyzy, M., Bond, R., Mulvenna, M., Bai, L., Dix, A., Leigh, S., & Hunt, S. (2022). *System Usability Scale Benchmarking for Digital Health Apps: Meta-analysis*. JMIR mHealth and uHealth, 10(8), e37290. DOI: `10.2196/37290`. Mendukung struktur 10 butir kuesioner SUS berskala Likert (rentang 0-100) serta tolok ukur standar kelayakan skor rata-rata 68.

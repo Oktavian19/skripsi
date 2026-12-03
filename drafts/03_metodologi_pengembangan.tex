@@ -1,12 +1,85 @@
 \chapter{METODOLOGI PENGEMBANGAN}
 
-% Kerangka sub-bab mengikuti struktur Proposal Skripsi Polinema serta acuan Agile & Black-Box/SUS-UAT pada .antigravity/rules.md.
-
 \section{Analisis Kebutuhan Mitra}
-% Analisis kondisi lapangan, permasalahan penyetoran sampah, serta kebutuhan fungsional dan non-fungsional masyarakat maupun pengelola Komunitas ASA Sumenep.
+
+Pengumpulan data kebutuhan pada penelitian ini dilakukan melalui tiga teknik, yaitu wawancara terstruktur dengan pengurus Komunitas ASA Sumenep, pengelola unit \textit{Smart Farming}, petugas pengangkut sampah, serta perwakilan masyarakat sasaran; observasi langsung terhadap alur penyetoran sampah dan operasional produksi \textit{Smart Farming}; serta studi literatur guna menyelaraskan rancangan sistem dengan penelitian terdahulu.
+
+\begin{draftnote}
+Data kondisi lapangan rinci di lingkungan Komunitas ASA Sumenep akan dilengkapi setelah wawancara langsung dengan pengurus dan warga. Pada tahap pemetaan awal, titik pengumpulan sampah organik sekaligus lokasi lahan \textit{Smart Farming} berada di Kecamatan Lenteng, sedangkan titik pengumpulan sampah anorganik berlokasi di wilayah Kota Sumenep. Detail mengenai alur pencatatan manual saat ini, kendala keterlambatan penjemputan, pola pemilahan rumah tangga di desa atau kelurahan sasaran, radius layanan operasional, serta spesifikasi perangkat seluler warga sasaran akan diisikan berdasarkan hasil wawancara lapangan.
+\end{draftnote}
+
+Berdasarkan batasan masalah yang telah ditetapkan pada Bab I dan pemetaan awal peran pada ekosistem Komunitas ASA Sumenep, kebutuhan fungsional inti sistem mencakup lima kelompok layanan utama:
+\begin{enumerate}[label=\arabic*.]
+  \item Pengajuan penjemputan sampah rumah tangga terpilah (organik dan anorganik) beserta penentuan koordinat lokasi pengguna berbasis GPS (\textit{Location-Based Services}), lengkap dengan opsi penyesuaian pin peta secara manual.
+  \item Pengelolaan tugas penjemputan oleh petugas armada Viar disertai pemantauan status penjemputan secara \textit{real-time} dan pelacakan posisi petugas di peta oleh warga.
+  \item Verifikasi berat serta kategori sampah saat penimbangan di lokasi yang menjadi dasar perhitungan saldo poin secara otomatis, ditambah jalur penyetoran sukarela \textit{sedekah sampah}.
+  \item Fitur gamifikasi yang terdiri atas perolehan poin, peningkatan \textit{level} pengguna, dan pemberian lencana penghargaan (\textit{badge/reward}) guna mendorong konsistensi partisipasi warga.
+  \item Katalog produk hasil \textit{Smart Farming} (telur, ikan, dan sayuran hidroponik) beserta mekanisme transaksi penukaran poin internal tanpa integrasi gerbang pembayaran perbankan (\textit{financial payment gateway}).
+\end{enumerate}
+
+Selain kebutuhan fungsional tersebut, rancangan sistem mempertimbangkan empat kebutuhan non-fungsional utama, yaitu kompatibilitas aplikasi pada sistem operasi Android, keandalan penentuan titik lokasi saat kondisi sinyal seluler lemah dengan dukungan patokan alamat, keterbacaan antarmuka berbahasa Indonesia yang mudah dipahami lintas usia, serta pembatasan hak akses data koordinat lokasi rumah warga agar hanya dapat dilihat oleh admin dan petugas yang bertugas.
 
 \section{Deskripsi Sistem}
-% Gambaran umum solusi aplikasi mobile berbasis Flutter, alur proses bisnis penjemputan sampah berbasis lokasi (LBS/GPS), pemantauan status real-time, mekanisme gamifikasi (poin, level, badge/reward), serta penukaran poin internal dengan produk Smart Farming tanpa financial payment gateway.
+
+\subsection{Gambaran Umum dan Arsitektur Sistem}
+
+Sistem yang dikembangkan berupa aplikasi \textit{mobile} berbasis \textit{framework} Flutter untuk perangkat Android yang menghubungkan masyarakat penyetor sampah, petugas pengangkut berarmada Viar, dan pengelola Komunitas ASA Sumenep dalam satu ekosistem terpadu. Mengacu pada pola arsitektur aplikasi penjemputan berbasis lokasi pada penelitian terdahulu \parencite{alrasyid2024,hihola2026,rosli2026}, antarmuka \textit{mobile} Flutter dihubungkan dengan \textit{Google Maps API} untuk visualisasi peta dan pembacaan koordinat GPS perangkat, layanan basis data awan \textit{real-time} Firebase untuk sinkronisasi pesanan serta pembaruan lokasi pengemudi, dan \textit{Firebase Cloud Messaging} (FCM) untuk pengiriman notifikasi perubahan status secara langsung.\verifyblock{bab3_p1}
+
+Untuk memisahkan kewenangan operasional pada satu ekosistem data, sistem dibagi ke dalam tiga peran pengguna (\textit{role}), yaitu:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Masyarakat Umum (Warga):} mengajukan permintaan penjemputan reguler atau \textit{sedekah sampah}, menandai koordinat lokasi penjemputan, memantau status dan pergerakan petugas di peta, melihat capaian poin, \textit{level}, dan \textit{badge/reward}, serta menukarkan poin dengan produk hasil \textit{Smart Farming}.
+  \item \textbf{Petugas Penjemput (\textit{Driver} Viar):} menerima daftar permintaan penjemputan, menavigasi rute menuju lokasi rumah warga, membagikan koordinat lokasi secara langsung selama perjalanan, serta memverifikasi jenis dan berat sampah saat penimbangan di tempat.
+  \item \textbf{Admin Komunitas ASA Sumenep:} memantau operasional penjemputan, mengelola data master kategori sampah serta aturan poin dan gamifikasi, memperbarui ketersediaan stok katalog produk \textit{Smart Farming}, dan memvalidasi penyelesaian transaksi penukaran poin.
+\end{enumerate}
+
+\subsection{Alur Proses Bisnis dan Fitur Utama}
+
+Alur operasional sistem dirancang ke dalam tiga siklus proses bisnis utama yang saling terhubung:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Alur Penjemputan Berbasis Lokasi dan Pelacakan \textit{Real-Time}:} warga memilih kategori sampah yang telah dipilah dari rumah (organik atau anorganik), menandai koordinat lokasi melalui GPS beserta catatan patokan alamat, lalu mengirimkan permintaan penjemputan. Pesanan diproses untuk ditindaklanjuti petugas armada Viar dengan pembaruan status bertahap melalui notifikasi FCM hingga penimbangan selesai dilakukan di tempat. Selama petugas menuju titik penjemputan, warga dapat memantau posisi petugas secara langsung pada peta aplikasi.
+  \item \textbf{Alur Gamifikasi dan Jalur \textit{Sedekah Sampah}:} setiap setoran penjemputan reguler yang telah ditimbang dan diverifikasi petugas secara otomatis menambah saldo poin warga sesuai kategori dan bobot sampah. Akumulasi poin dan aktivitas penyetoran selanjutnya memengaruhi kenaikan \textit{level} pengguna serta membuka pencapaian \textit{badge/reward}. Bagi warga yang ingin menyalurkan sampah secara sukarela tanpa mengejar batas berat minimum maupun imbalan poin, aplikasi menyediakan opsi jalur \textit{sedekah sampah} pada formulir pengajuan penjemputan.
+  \item \textbf{Alur Katalog dan Transaksi Penukaran Poin \textit{Smart Farming}:} warga menelusuri katalog produk pangan hasil \textit{Smart Farming} (telur, ikan, dan sayuran hidroponik) yang tersedia di ekosistem ASA Sumenep beserta nilai tukar poin masing-masing item. Ketika transaksi penukaran dikonfirmasi, saldo poin warga dikurangi secara internal tanpa melibatkan uang tunai ataupun pembayaran perbankan, lalu sistem menerbitkan bukti penukaran digital untuk verifikasi penyerahan produk.
+\end{enumerate}
+
+\begin{draftnote}
+Sejumlah parameter aturan bisnis operasional masih menunggu konfirmasi resmi dari pengurus Komunitas ASA Sumenep pada sesi wawancara, meliputi: mekanisme pembagian pesanan pengemudi (\textit{self-claim} oleh \textit{driver} Viar atau penugasan terpusat oleh admin), batas radius wilayah penjemputan di Kabupaten Sumenep, kepastian batas berat minimum penjemputan reguler untuk setiap kategori sampah (berdasarkan catatan rancangan awal tercantum 5 kg untuk botol plastik, kertas, atau kardus serta 2 sampai 3 kg untuk gelas plastik), daftar konversi nilai poin per kilogram, penamaan dan ambang poin kenaikan \textit{level}, mekanisme penanganan stok habis pada katalog, serta tata cara penyerahan produk hasil tukar poin (diambil di lokasi atau diantar armada).
+\end{draftnote}
 
 \section{Metode Pengembangan}
-% Penjelasan metode SDLC Agile (perancangan iteratif, implementasi, dan evaluasi) beserta tahapan pengembangan dan rencana pengujian fungsionalitas (Black-Box Testing) serta penerimaan pengguna (SUS/UAT).
+
+\subsection{Tahapan Pengembangan \textit{Agile}}
+
+Pengembangan perangkat lunak pada penelitian ini menerapkan metode \textit{System Development Life Cycle} (SDLC) \textit{Agile} dengan pendekatan iteratif dan inkremental \parencite{rachmawati2023}. Pemilihan metode \textit{Agile} bertujuan agar setiap modul aplikasi dapat dibangun, diuji, dan ditinjau secara bertahap bersama pengelola Komunitas ASA Sumenep sehingga penyesuaian terhadap kebutuhan lapangan dapat dilakukan tanpa menunggu seluruh sistem rampung. Tahapan pengembangan disusun sejalan dengan jadwal pelaksanaan pada Tabel~\ref{tab:jadwal_pengembangan} melalui tiga \textit{sprint} fungsional sebagai berikut:\verifyblock{bab3_p2}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{\textit{Sprint} 1 (Modul Inti Penjemputan Berbasis Lokasi dan Pelacakan):} meliputi perancangan skema basis data dan antarmuka pengguna awal, implementasi autentikasi serta pembagian tiga peran pengguna, fitur pengajuan penjemputan berbasis GPS dan \textit{Google Maps API}, sinkronisasi status penjemputan secara \textit{real-time} dengan notifikasi FCM, serta fitur \textit{live tracking} posisi petugas armada Viar.
+  \item \textbf{\textit{Sprint} 2 (Modul Gamifikasi dan Jalur \textit{Sedekah Sampah}):} meliputi implementasi pencatatan verifikasi berat sampah oleh petugas, logika perhitungan saldo poin setoran terverifikasi, mekanisme kenaikan \textit{level} pengguna, pemberian lencana penghargaan (\textit{badge/reward}), riwayat aktivitas setoran, serta alur penyaluran sukarela melalui jalur \textit{sedekah sampah}.
+  \item \textbf{\textit{Sprint} 3 (Modul Katalog Penukaran Poin \textit{Smart Farming} dan Integrasi Akhir):} meliputi pembangunan pengelolaan stok dan katalog produk hasil \textit{Smart Farming} oleh admin, alur pemesanan serta pemotongan saldo poin internal lengkap dengan bukti transaksi digital, serta integrasi menyeluruh antarmodul dan penyempurnaan antarmuka sebelum tahap evaluasi akhir.
+\end{enumerate}
+
+Pada setiap akhir \textit{sprint}, modul yang telah selesai diimplementasikan didemonstrasikan kepada pengurus Komunitas ASA Sumenep untuk memperoleh umpan balik kesesuaian alur operasional sebelum melanjutkan ke \textit{sprint} berikutnya.
+
+\subsection{Rencana Pengujian dan Evaluasi Sistem}
+
+Setelah ketiga \textit{sprint} terintegrasi penuh, sistem dievaluasi melalui dua tahap pengujian guna memverifikasi kebenaran fungsionalitas dan mengukur tingkat penerimaan pengguna, sebagaimana dirangkum pada Tabel~\ref{tab:rencana_pengujian}. Pertama, \textit{Black-Box Testing} digunakan untuk menguji kesesuaian perilaku masukan dan keluaran setiap skenario fitur aplikasi tanpa memeriksa struktur kode sumber internal \parencite{alrasyid2024,gismara2026}. Kedua, evaluasi penerimaan dan usabilitas pengguna dilakukan melalui \textit{User Acceptance Testing} (UAT) bersama pihak mitra untuk menilai kesesuaian alur kerja aplikasi dalam konteks operasional nyata \parencite{gismara2026}, serta pengukuran \textit{System Usability Scale} (SUS) menggunakan sepuluh butir pernyataan standar berskala Likert lima tingkat (skor 0 sampai 100 dengan tolok ukur kelayakan $\geq 68$) guna memperoleh nilai kemudahan penggunaan aplikasi \parencite{hyzy2022,wirastuti2023}.\verifyblock{bab3_p3}
+
+\begin{table}[H]
+  \centering
+  \caption{Rancangan Skenario Pengujian Fungsionalitas dan Evaluasi Pengguna}
+  \label{tab:rencana_pengujian}
+  {\footnotesize\setstretch{1.15}\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}\hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash\hspace{0pt}}p{3.10cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{4.30cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}p{2.70cm}|>{\RaggedRight\arraybackslash\hspace{0pt}}X|}
+    \hline
+    \textbf{Metode Uji} & \textbf{Cakupan Skenario Uji} & \textbf{Subjek Uji} & \textbf{Kriteria Keberhasilan} \\
+    \hline
+    \textit{Black-Box Testing} & Autentikasi tiga peran, pengajuan \textit{pickup} GPS dan sedekah sampah, pelacakan \textit{driver} Viar, perhitungan poin/\textit{level}/\textit{badge}, serta katalog tukar poin & Seluruh modul aplikasi Android & Seluruh skenario kasus uji menghasilkan keluaran sesuai spesifikasi (lulus 100\%) \\
+    \hline
+    \textit{User Acceptance Testing} (UAT) & Kesesuaian alur penjemputan, verifikasi timbangan lapangan, pembaruan stok \textit{Smart Farming}, dan bukti tukar poin & Pengurus, petugas Viar, dan warga sasaran & Persetujuan alur operasional serta pencatatan masukan perbaikan prioritas \\
+    \hline
+    \textit{System Usability Scale} (SUS) & Sepuluh butir pernyataan usabilitas standar pada antarmuka masyarakat dan petugas & Perwakilan warga sasaran & Skor rata-rata SUS memenuhi ambang kelayakan penerimaan ($\geq 68$) \\
+    \hline
+  \end{tabularx}}
+\end{table}
+
+\begin{draftnote}
+Jumlah pasti responden perwakilan warga, petugas penjemput, dan pengurus Komunitas ASA Sumenep yang akan dilibatkan dalam uji coba lapangan UAT dan pengisian kuesioner SUS akan ditetapkan setelah diperoleh kesepakatan ketersediaan partisipan pada saat wawancara mitra.
+\end{draftnote}

@@ -25,6 +25,7 @@ VERIFY_MD = ROOT / "notes" / "verifikasi_sitasi.md"
 CHAPTER_FILES = [
     ("Bab I", ROOT / "drafts" / "01_pendahuluan.tex"),
     ("Bab II", ROOT / "drafts" / "02_landasan_teori.tex"),
+    ("Bab III", ROOT / "drafts" / "03_metodologi_pengembangan.tex"),
 ]
 
 # Kamus perluasan kata kunci Indonesia -> kata/akar kata ilmiah Inggris
